@@ -63,16 +63,17 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 72px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            height: 70px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
             z-index: 9999;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 5%;
+            padding: 0 4%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(0, 0, 0, 0.03);
             transition: all 0.3s ease;
         }
 
@@ -82,42 +83,48 @@
             gap: 12px;
             text-decoration: none;
             color: var(--dark);
+            flex-shrink: 0;
         }
 
         .nav-avatar {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             object-fit: cover;
+            flex-shrink: 0;
             border: 2px solid var(--accent);
             box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .nav-avatar:hover {
-            transform: scale(1.08) rotate(4deg);
+            transform: scale(1.08);
         }
 
         .nav-name-group {
             display: flex;
             flex-direction: column;
+            justify-content: center;
+            line-height: 1.25;
         }
 
         .nav-name {
             font-family: 'Josefin Sans', sans-serif;
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--dark);
             letter-spacing: -0.3px;
+            white-space: nowrap;
         }
 
         .nav-status {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: #16a34a;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .status-dot {
@@ -138,35 +145,39 @@
             display: flex;
             align-items: center;
             list-style: none;
-            gap: 1.8rem;
+            gap: 1.3rem;
             margin: 0;
             padding: 0;
+            flex-wrap: nowrap;
         }
 
         .nav-link {
             text-decoration: none;
-            color: var(--slate-600);
-            font-size: 0.95rem;
-            font-weight: 500;
+            color: #475569;
+            font-size: 0.88rem;
+            font-weight: 600;
+            white-space: nowrap;
             position: relative;
-            padding: 6px 0;
+            padding: 6px 2px;
             transition: color 0.2s ease;
+            letter-spacing: -0.1px;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
         }
 
         .nav-link::after {
             content: '';
             position: absolute;
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 0%;
             height: 2px;
             background: var(--accent);
-            transition: width 0.3s ease;
+            transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             border-radius: 2px;
-        }
-
-        .nav-link:hover {
-            color: var(--accent);
         }
 
         .nav-link:hover::after {
@@ -175,15 +186,17 @@
 
         .nav-cta {
             background: var(--primary);
-            color: var(--white) !important;
-            padding: 8px 18px !important;
-            border-radius: 8px;
+            color: #ffffff !important;
+            padding: 7px 18px !important;
+            border-radius: 9999px;
             font-weight: 600;
+            font-size: 0.85rem;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
-            transition: all 0.3s ease !important;
+            gap: 7px;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
 
         .nav-cta::after {
@@ -192,17 +205,19 @@
 
         .nav-cta:hover {
             background: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+            transform: translateY(-1.5px);
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
         }
 
         .mobile-toggle {
             display: none;
             background: none;
             border: none;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             color: var(--dark);
             cursor: pointer;
+            padding: 6px;
+            border-radius: 6px;
         }
 
         /* Modernized Hero Section */
@@ -254,23 +269,31 @@
         }
 
         .heading-3 {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-family: 'Josefin Sans', sans-serif !important;
-            font-size: 1.25rem !important;
+            font-size: 0.88rem !important;
             text-transform: uppercase !important;
-            letter-spacing: 2px !important;
+            letter-spacing: 1.8px !important;
             color: var(--accent) !important;
             font-weight: 700 !important;
-            margin-bottom: 12px !important;
+            margin-bottom: 18px !important;
+            padding: 6px 18px;
+            background: rgba(37, 99, 235, 0.07);
+            border: 1px solid rgba(37, 99, 235, 0.18);
+            border-radius: 9999px;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.05);
         }
 
         .heading {
             font-family: 'Josefin Sans', sans-serif !important;
-            font-size: 3.8rem !important;
+            font-size: 3.4rem !important;
             font-weight: 800 !important;
             color: var(--dark) !important;
-            line-height: 1.1 !important;
-            margin-bottom: 16px !important;
-            letter-spacing: -1.5px !important;
+            line-height: 1.15 !important;
+            margin-bottom: 14px !important;
+            letter-spacing: -1.2px !important;
         }
 
         .hero-title-role {
@@ -877,10 +900,10 @@
 
         .exp-icon-col {
             flex-shrink: 0;
-            width: 60px;
-            height: 60px;
+            width: 72px;
+            height: 72px;
             border-radius: 12px;
-            background: var(--slate-100);
+            background: #ffffff;
             border: 1px solid var(--slate-200);
             display: flex;
             align-items: center;
@@ -888,13 +911,15 @@
             font-size: 1.6rem;
             color: var(--primary);
             overflow: hidden;
+            padding: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         }
 
-        .exp-icon-col img {
+        .exp-icon-col img.exp-company-logo {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            padding: 6px;
+            display: block;
         }
 
         .exp-main-col {
@@ -904,18 +929,54 @@
         .exp-header-row {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
             margin-bottom: 6px;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
+        }
+
+        .exp-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .exp-role-title {
             font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: var(--dark);
             margin: 0;
+        }
+
+        .exp-skills-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .exp-skill-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            background: rgba(16, 185, 129, 0.12);
+            color: #047857;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 6px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            line-height: 1.25;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .exp-skill-pill:hover {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: rgba(16, 185, 129, 0.55);
+            transform: translateY(-1px);
         }
 
         .exp-company-sub {
@@ -1038,6 +1099,52 @@
             color: var(--slate-600);
         }
 
+        .pub-footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--slate-200);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pub-pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            background: #ffffff;
+            border: 1.5px solid var(--slate-200);
+            border-radius: 6px;
+            color: var(--slate-700);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .pub-pdf-btn i {
+            color: #ef4444;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease;
+        }
+
+        .pub-pdf-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+        }
+
+        .pub-pdf-btn:hover i {
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
         /* Education & Certifications (Kumar style) */
         .education {
             padding: 90px 0 !important;
@@ -1111,16 +1218,125 @@
             color: #047857;
             font-weight: 700;
             font-size: 0.85rem;
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: 6px;
-            margin-top: 10px;
+            margin-top: 14px;
+            border: 1px solid rgba(16, 185, 129, 0.25);
         }
 
-        /* Awards Gallery */
+        /* Certificates & Awards Section */
         .awards-section {
-            padding: 80px 0;
+            padding: 90px 0;
             background: #ffffff;
             border-top: 1px solid var(--slate-200);
+        }
+
+        .awards-subsection {
+            margin-bottom: 50px;
+        }
+
+        .awards-subsection:last-child {
+            margin-bottom: 0;
+        }
+
+        .awards-subheading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 24px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--slate-100);
+        }
+
+        .awards-subheading i {
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cert-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1);
+        }
+
+        .cert-badge-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .cert-content {
+            flex: 1;
+        }
+
+        .cert-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cert-title {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .cert-issuer {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .cert-desc {
+            font-size: 0.88rem;
+            color: var(--slate-600);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .cert-tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
         }
 
         .awards-grid {
@@ -1173,7 +1389,7 @@
             color: var(--slate-600);
         }
 
-        /* About Me Section (Matching Kumar past & present split) */
+        /* About Me Section (Executive Narrative & Profile Card) */
         .about-me {
             padding: 90px 0 !important;
             background: #fafbfc;
@@ -1184,7 +1400,7 @@
             max-width: 1080px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
+            grid-template-columns: 1.15fr 0.85fr;
             gap: 40px;
             align-items: center;
         }
@@ -1199,20 +1415,20 @@
         .about-card-col {
             background: #ffffff;
             border: 1px solid var(--slate-200);
-            border-radius: 18px;
-            padding: 32px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
-            text-align: center;
+            border-radius: 20px;
+            padding: 30px 26px;
+            box-shadow: 0 10px 32px rgba(0,0,0,0.06);
+            position: relative;
         }
 
         .about-photo-wrapper {
-            width: 140px;
-            height: 140px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
-            margin: 0 auto 20px;
+            margin: 0 auto 16px;
             overflow: hidden;
             border: 4px solid #ffffff;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18);
         }
 
         .about-photo-wrapper img {
@@ -1221,40 +1437,92 @@
             object-fit: cover;
         }
 
+        .about-card-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
         .about-card-name {
             font-family: 'Josefin Sans', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--dark);
             margin-bottom: 4px;
         }
 
         .about-card-sub {
-            font-size: 0.95rem;
-            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 12px;
+            background: #eff6ff;
+            color: var(--primary);
+            border-radius: 9999px;
+            font-size: 0.82rem;
             font-weight: 600;
-            margin-bottom: 16px;
         }
 
-        .about-specs-list {
-            text-align: left;
-            background: var(--slate-50);
-            border-radius: 10px;
-            padding: 16px 20px;
-            font-size: 0.88rem;
-            color: var(--slate-800);
+        .about-specs-grid {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
         }
 
-        .spec-row {
+        .about-spec-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 12px;
+            background: #f8fafc;
+            border: 1px solid var(--slate-100);
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .about-spec-row:hover {
+            background: #ffffff;
+            border-color: var(--slate-200);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .about-spec-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            flex-shrink: 0;
+        }
+
+        .about-spec-info {
+            flex: 1;
+            min-width: 0;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
         }
 
-        .spec-row span.label {
-            color: var(--slate-400);
+        .about-spec-label {
+            font-size: 0.78rem;
+            color: var(--slate-500);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .about-spec-val {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-align: right;
         }
 
         .spec-row span.val {
@@ -1570,44 +1838,85 @@
         }
 
         /* Responsive Breakpoints */
-        @media (max-width: 991px) {
+        @media (max-width: 1240px) and (min-width: 1024px) {
+            .site-nav { padding: 0 3%; }
+            .nav-menu { gap: 0.85rem; }
+            .nav-link { font-size: 0.82rem; }
+            .nav-cta { padding: 6px 14px !important; font-size: 0.82rem; }
+        }
+
+        @media (max-width: 1023px) {
+            .site-nav { padding: 0 4%; height: 68px; }
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                background: #f8fafc;
+                border: 1px solid var(--slate-200);
+                border-radius: 8px;
+                color: var(--dark);
+            }
+            .nav-menu {
+                position: fixed;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px 20px 24px;
+                border-bottom: 1px solid var(--slate-200);
+                box-shadow: 0 16px 36px rgba(0,0,0,0.1);
+                display: none;
+                gap: 0.25rem;
+                max-height: calc(100vh - 68px);
+                overflow-y: auto;
+            }
+            .nav-menu.open { display: flex; }
+            .nav-menu li { width: 100%; }
+            .nav-link {
+                display: block;
+                padding: 10px 14px;
+                border-radius: 8px;
+                font-size: 0.92rem;
+                color: var(--slate-700);
+            }
+            .nav-link:hover {
+                background: #f1f5f9;
+                color: var(--accent);
+            }
+            .nav-link::after { display: none; }
+            .nav-cta {
+                display: flex !important;
+                justify-content: center;
+                margin-top: 8px;
+                padding: 11px 18px !important;
+                border-radius: 8px;
+                font-size: 0.92rem;
+            }
             .heading { font-size: 3rem !important; }
             .hero-btn-grid { grid-template-columns: repeat(2, 1fr); }
-            .metrics-strip { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
-            .metric-item:nth-child(2) { border-right: none; }
             .tech-grid { grid-template-columns: repeat(3, 1fr); }
             .competency-grid { grid-template-columns: 1fr; }
             .projects-grid { grid-template-columns: 1fr; }
             .about-grid-wrapper { grid-template-columns: 1fr; }
             .contact-layout { grid-template-columns: 1fr; }
             .edu-wrapper { grid-template-columns: 1fr; }
+            .cert-grid { grid-template-columns: 1fr; }
             .awards-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 767px) {
             .site-nav { padding: 0 4%; }
-            .mobile-toggle { display: block; }
-            .nav-menu {
-                position: fixed;
-                top: 72px;
-                left: 0;
-                right: 0;
-                background: #ffffff;
-                flex-direction: column;
-                padding: 24px 5%;
-                border-bottom: 1px solid var(--slate-200);
-                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-                display: none;
-                gap: 1.2rem;
-            }
-            .nav-menu.open { display: flex; }
             .heading { font-size: 2.3rem !important; }
             .hero-btn-grid { grid-template-columns: 1fr; }
-            .metrics-strip { grid-template-columns: 1fr; }
-            .metric-item { border-right: none; border-bottom: 1px solid var(--slate-200); padding-bottom: 12px; }
-            .metric-item:last-child { border-bottom: none; }
             .tech-grid { grid-template-columns: repeat(2, 1fr); }
+            .cert-grid { grid-template-columns: 1fr; }
+            .cert-card { flex-direction: column; }
             .awards-grid { grid-template-columns: 1fr; }
+            .pub-footer-row { flex-direction: column; align-items: flex-start; }
             .exp-card-modern { flex-direction: column; }
         }
     </style>
@@ -1629,17 +1938,17 @@
         </button>
 
         <ul class="nav-menu" id="navMenu">
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#competencies" class="nav-link">Competencies</a></li>
-            <li><a href="#tech-stack" class="nav-link">Software Stack</a></li>
-            <li><a href="#projects" class="nav-link">Projects</a></li>
-            <li><a href="#publications" class="nav-link">Publications</a></li>
             <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#tech-stack" class="nav-link">Skills</a></li>
             <li><a href="#education" class="nav-link">Education</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#competencies" class="nav-link">Competencies</a></li>
+            <li><a href="#publications" class="nav-link">Publications</a></li>
+            <li><a href="#awards" class="nav-link">Awards</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
             <li>
-                <a href="https://linkedin.com/in/yusufmahat" target="_blank" class="nav-link nav-cta">
-                    <i class="fab fa-linkedin"></i> Connect
+                <a href="#contact" class="nav-link nav-cta">
+                    <i class="fas fa-paper-plane"></i> Connect
                 </a>
             </li>
         </ul>
@@ -1649,14 +1958,8 @@
     <header class="hero" id="home">
         <div class="w-container" style="text-align: center; position: relative; z-index: 2;">
 
-            <!-- Live Status Pill -->
-            <div class="hero-badge-pill">
-                <span class="icon">🚀</span>
-                <span>IIUM TEKNOFEST Captain 2026 · 3x Gold Medal Winner MRC · CSWP Certified</span>
-            </div>
-
             <!-- Pre-title Heading -->
-            <h1 class="heading-3">Aerospace &amp; Propulsion Engineering Portfolio</h1>
+            <h1 class="heading-3"><i class="fas fa-satellite" style="font-size: 0.82rem; color: var(--accent);"></i> Aerospace Engineering Portfolio</h1>
 
             <!-- Main Name Heading -->
             <h2 class="heading">Muhammad Yusuf Bin Mahat</h2>
@@ -1668,8 +1971,7 @@
 
             <!-- Concise Tagline / Mission -->
             <p class="hero-tagline">
-                Specialized in <strong>Hybrid Rocket Propulsion R&D</strong>, fuel grain regression rate optimization, static-fire test stand instrumentation, and production-grade CAD &amp; FEA/CFD modeling.
-            </p>
+Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with strong expertise in CAD design and drafting and FEA/CFD simulation, and hands-on experience in propulsion research and engineering.            </p>
 
             <!-- Quick Contact / Social Chips -->
             <div class="hero-social-row">
@@ -1687,7 +1989,7 @@
                 </a>
                 <span class="social-chip" style="cursor: default;">
                     <i class="fas fa-location-dot"></i>
-                    <span>Sendayan, Malaysia</span>
+                    <span>Batu Pahat, Johor, Malaysia</span>
                 </span>
             </div>
 
@@ -1695,7 +1997,7 @@
             <div class="hero-btn-grid">
                 <a href="#projects" class="modern-hero-btn btn-featured">
                     <i class="fas fa-rocket"></i>
-                    <span>Rocket Projects</span>
+                    <span>Key Projects</span>
                 </a>
                 <a href="#experience" class="modern-hero-btn">
                     <i class="fas fa-briefcase"></i>
@@ -1710,29 +2012,128 @@
                     <span>Get in Touch</span>
                 </a>
             </div>
-
-            <!-- Key Performance Indicators / Metrics Strip -->
-            <div class="metrics-strip">
-                <div class="metric-item">
-                    <div class="metric-number">6</div>
-                    <div class="metric-label">Peer-Reviewed Papers</div>
-                </div>
-                <div class="metric-item">
-                    <div class="metric-number">3x</div>
-                    <div class="metric-label">Gold Medals (MRC)</div>
-                </div>
-                <div class="metric-item">
-                    <div class="metric-number">+200%</div>
-                    <div class="metric-label">Grain Strength Gain</div>
-                </div>
-                <div class="metric-item">
-                    <div class="metric-number">CSWP</div>
-                    <div class="metric-label">Certified SolidWorks</div>
-                </div>
-            </div>
-
         </div>
     </header>
+
+    <!-- Professional Engineering Experience (Kumar .exp-tab style) -->
+    <section class="experience" id="experience">
+        <div class="w-container">
+            <div class="section-header">
+                <span class="section-tag">Career History</span>
+                <h3 class="heading-4">Professional Experience</h3>
+            </div>
+
+            <div class="exp-container">
+
+                <!-- Experience 1: Oldenburger Interior -->
+                <div class="exp-card-modern">
+                    <div class="exp-icon-col">
+                        <img src="images/oldenburger.jpeg" alt="Oldenburger Interior" class="exp-company-logo">
+                    </div>
+                    <div class="exp-main-col">
+                        <div class="exp-header-row">
+                            <div class="exp-title-group">
+                                <h4 class="exp-role-title">Technical Engineer</h4>
+                                <div class="exp-skills-wrap">
+                                    <span class="exp-skill-pill">Furniture</span>
+                                    <span class="exp-skill-pill">Drawing</span>
+                                    <span class="exp-skill-pill">Sheet Metal</span>
+                                    <span class="exp-skill-pill">Weldment</span>
+                                    <span class="exp-skill-pill">BOM</span>
+                                </div>
+                            </div>
+                            <span class="exp-date-badge">Aug 2025 – Oct 2026</span>
+                        </div>
+                        <div class="exp-company-sub">
+                            <span>Oldenburger Interior Sdn Bhd</span>
+                            <span class="exp-location-tag"><i class="fas fa-map-pin"></i> Sendayan, Negeri Sembilan</span>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Developed 40+ detailed engineering production drawings and SolidWorks 3D models adhering to client architectural specifications and production-ready structural design standards, significantly reducing fabrication error rates.</li>
+                            <li>Utilized professional-level SolidWorks (CSWP) to create complex parametric assemblies, sheet metal components, weldment structures, and bill of materials (BOM) for custom fabrication.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 2: Freelance CAD Designer -->
+                <div class="exp-card-modern">
+                    <div class="exp-icon-col">
+                        <img src="images/Shoppe.jpeg" alt="Shopee Storefront" class="exp-company-logo">
+                    </div>
+                    <div class="exp-main-col">
+                        <div class="exp-header-row">
+                            <div class="exp-title-group">
+                                <h4 class="exp-role-title">Freelance CAD &amp; 3D Printing</h4>
+                                <div class="exp-skills-wrap">
+                                    <span class="exp-skill-pill">Design</span>
+                                    <span class="exp-skill-pill">CAD</span>
+                                    <span class="exp-skill-pill">3D Printing</span>
+                                </div>
+                            </div>
+                            <span class="exp-date-badge">Oct 2024 – Aug 2025</span>
+                        </div>
+                        <div class="exp-company-sub">
+                            <span>Self-Employed · Shopee Storefront</span>
+                            <span class="exp-location-tag"><i class="fas fa-laptop-code"></i> Remote</span>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Designed 50+ custom 3D-printable products and engineering prototypes using SolidWorks, managing the complete workflow from client brief to print-ready STL/STEP files.</li>
+                            <li>Executed in-house FDM production, slicing optimization, mechanical tolerance verification, and quality control.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 3: Aerohandlers CAMO -->
+                <div class="exp-card-modern">
+                    <div class="exp-icon-col">
+                        <img src="images/aerohandlers.jpeg" alt="Aerohandlers CAMO" class="exp-company-logo">
+                    </div>
+                    <div class="exp-main-col">
+                        <div class="exp-header-row">
+                            <div class="exp-title-group">
+                                <h4 class="exp-role-title">Engineering Intern</h4>
+                                <div class="exp-skills-wrap">
+                                    <span class="exp-skill-pill">Airworthiness</span>
+                                    <span class="exp-skill-pill">Ground Support</span>
+                                </div>
+                            </div>
+                            <span class="exp-date-badge">Jul 2023 – Oct 2023</span>
+                        </div>
+                        <div class="exp-company-sub">
+                            <span>Aerohandlers Sdn Bhd</span>
+                            <span class="exp-location-tag"><i class="fas fa-map-pin"></i> Subang, Selangor</span>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Reviewed commercial aircraft engine logbooks and maintenance records for major repair sign-off within a CAMO environment, verifying compliance with Civil Aviation Authority of Malaysia (CAAM) airworthiness directives.</li>
+                            <li>Managed ground support operations for 50+ aircraft movements, maintaining 100% safety protocol compliance throughout.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 4: DUMMY / EDITABLE WORK EXPERIENCE SLOT -->
+                <div class="exp-card-modern card-dummy">
+                    <div class="exp-icon-col" style="background: #fef3c7; color: #b45309; border-color: #fde68a;">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <div class="exp-main-col">
+                        <div class="exp-header-row">
+                            <h4 class="exp-role-title" style="color: #78350f;">[DUMMY / EDITABLE WORK EXPERIENCE]</h4>
+                            <span class="exp-date-badge" style="background: #fef3c7; color: #b45309; border-color: #fde68a;">[Date Range, e.g. 2026–Future]</span>
+                        </div>
+                        <div class="exp-company-sub" style="color: #b45309;">
+                            <span>[Your Next Role / Company Name]</span>
+                            <span class="dummy-badge"><i class="fas fa-marker"></i> Replace with your details later</span>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li style="color: #92400e;"><strong>[Placeholder bullet point]:</strong> As requested, this dummy slot is ready for your additional or updated work experience details once finalized.</li>
+                            <li style="color: #92400e;"><strong>[Placeholder bullet point]:</strong> Detail your future project responsibilities, engineering deliverables, and technical impact here.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
 
     <!-- Technical Software & Engineering Toolchain (Kumar .technical layout) -->
     <section class="technical" id="tech-stack">
@@ -1752,7 +2153,7 @@
 
                 <!-- SolidWorks -->
                 <div class="tech-card" title="SolidWorks Professional (CSWP & CSWA Certified)">
-                    <div class="tech-fallback-icon"><i class="fas fa-cube"></i></div>
+                    <img src="images/Solidworks.jpeg" alt="SolidWorks">
                     <span>SolidWorks (CSWP)</span>
                 </div>
 
@@ -1806,7 +2207,7 @@
 
                 <!-- CAAM CAMO Standards -->
                 <div class="tech-card" title="Civil Aviation Authority Airworthiness & CAMO Compliance">
-                    <img src="images/611285ddc50c613305d19a53_pngfind.com-caa-logo-png-4498552.png" alt="Civil Aviation Compliance">
+                    <div class="tech-fallback-icon" style="color: #2563eb;"><i class="fas fa-plane"></i></div>
                     <span>Airworthiness / CAMO</span>
                 </div>
 
@@ -1819,57 +2220,72 @@
         </div>
     </section>
 
-    <!-- Core Competencies Matrix -->
-    <section class="competency-section" id="competencies">
+    <!-- Education Section (Kumar .education style) -->
+    <section class="education" id="education">
         <div class="w-container">
             <div class="section-header">
-                <span class="section-tag">Engineering Disciplines</span>
-                <h3 class="heading-4">Core Competency Matrix</h3>
-                <p class="section-desc">Hands-on expertise across propulsion design, numerical modeling, advanced manufacturing, and launch operations.</p>
+                <span class="section-tag">Academic Background</span>
+                <h3 class="heading-4">Education</h3>
             </div>
 
-            <div class="competency-grid">
-                <!-- Competency 1 -->
-                <div class="comp-card">
-                    <div class="comp-icon-box"><i class="fas fa-fire-flame-curved"></i></div>
-                    <div class="comp-title">Propulsion &amp; Static Fire R&amp;D</div>
-                    <ul class="comp-list">
-                        <li>Hybrid rocket motor design &amp; paraffin grain geometry optimization</li>
-                        <li>Regression rate characterization &amp; test stand design</li>
-                        <li>CFD nozzle erosion analysis with metallic fuel additives</li>
-                        <li>Solid propellant handling &amp; static fire instrumentation</li>
-                        <li>Full launch operations &amp; flight readiness clearance</li>
-                    </ul>
+            <div class="edu-wrapper">
+
+                <!-- IIUM Master of Science (Featured Current Degree) -->
+                <div class="edu-card-modern" style="grid-column: 1 / -1; border-color: rgba(37, 99, 235, 0.3); background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+                        <div style="flex: 1; min-width: 280px;">
+                            <div class="edu-inst-logo" style="background: #eff6ff; color: var(--accent);"><i class="fas fa-user-graduate"></i></div>
+                            <div style="display: inline-block; padding: 2px 10px; background: rgba(37, 99, 235, 0.1); color: var(--accent); border-radius: 9999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Current Postgraduate Degree</div>
+                            <h4 class="edu-degree">Master of Science in Engineering</h4>
+                            <div class="edu-school">International Islamic University Malaysia (IIUM)</div>
+                            <div class="edu-details" style="margin-top: 8px;">
+                                2025 – Ongoing · Gombak, Selangor<br>
+                                <strong>Research Title:</strong> Additively Manufactured Polylactic Acid Nested Skeleton Doped With Metallic Additives for Hybrid Rocket Fuel Grains<br>
+                                <strong>Relevant Coursework:</strong> Rocket Propulsion, Hybrid Rocket Research.
+                            </div>
+                        </div>
+                        <div>
+                            <span class="edu-cgpa-pill" style="background: #eff6ff; color: var(--accent); border-color: rgba(37, 99, 235, 0.3);"><i class="fas fa-clock"></i> CGPA: — (Ongoing)</span>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Competency 2 -->
-                <div class="comp-card">
-                    <div class="comp-icon-box"><i class="fas fa-drafting-compass"></i></div>
-                    <div class="comp-title">CAD, Simulation &amp; FEA/CFD</div>
-                    <ul class="comp-list">
-                        <li>SolidWorks Certified Professional (CSWP) &amp; Associate (CSWA)</li>
-                        <li>ANSYS Fluent: compressible supersonic flow &amp; nozzle thermodynamics</li>
-                        <li>ANSYS Static Structural: thermal stress &amp; pressure vessel cases</li>
-                        <li>Aerodynamic sounding rocket simulation in OpenRocket &amp; XFOIL</li>
-                        <li>Production-ready weldment, sheet metal &amp; GD&amp;T drawings</li>
-                    </ul>
+                <!-- IIUM Bachelor -->
+                <div class="edu-card-modern">
+                    <div>
+                        <div class="edu-inst-logo"><i class="fas fa-graduation-cap"></i></div>
+                        <h4 class="edu-degree">Bachelor of Engineering — Mechanical-Aerospace (Honours)</h4>
+                        <div class="edu-school">International Islamic University Malaysia (IIUM)</div>
+                        <div class="edu-details">
+                            Graduated 2020 – 2024 · Gombak, Selangor<br>
+                            <strong>Relevant Coursework:</strong> Rocket Propulsion, Aerospace Propulsion, Aircraft Structures, Control Systems, Airworthiness, Computational Fluid Dynamics (CFD).
+                        </div>
+                    </div>
+                    <div>
+                        <span class="edu-cgpa-pill"><i class="fas fa-award"></i> CGPA: 3.15 / 4.0</span>
+                    </div>
                 </div>
 
-                <!-- Competency 3 -->
-                <div class="comp-card">
-                    <div class="comp-icon-box"><i class="fas fa-microchip"></i></div>
-                    <div class="comp-title">Manufacturing, Avionics &amp; Systems</div>
-                    <ul class="comp-list">
-                        <li>FDM additive manufacturing with high-strength structural skeletons</li>
-                        <li>Composite wet layup (fiberglass/epoxy airframe fabrication)</li>
-                        <li>ESP32 &amp; LoRa telemetry systems for sounding rocket flight data</li>
-                        <li>CAMO airworthiness records &amp; CAAM compliance verification</li>
-                        <li>Engineering project leadership &amp; multi-institution STEM mentorship</li>
-                    </ul>
+                <!-- IIUM Foundation -->
+                <div class="edu-card-modern">
+                    <div>
+                        <div class="edu-inst-logo"><i class="fas fa-school"></i></div>
+                        <h4 class="edu-degree">Foundation in Engineering & Computer Sciences</h4>
+                        <div class="edu-school">Centre for Foundation Studies, IIUM</div>
+                        <div class="edu-details">
+                            Completed 2019 – 2020 · Gambang, Pahang<br>
+                            Intensive pre-university foundation covering advanced mathematics, physics, computing principles, and introduction to engineering mechanics.
+                        </div>
+                    </div>
+                    <div>
+                        <span class="edu-cgpa-pill"><i class="fas fa-check"></i> CGPA: 3.01 / 4.0</span>
+                    </div>
                 </div>
+
             </div>
         </div>
     </section>
+
 
     <!-- Key Projects Section (Kumar .key-projects + Interactive Filter Tabs & Modal) -->
     <section class="key-projects" id="projects">
@@ -2061,6 +2477,58 @@
         </div>
     </section>
 
+    <!-- Core Competencies Matrix -->
+    <section class="competency-section" id="competencies">
+        <div class="w-container">
+            <div class="section-header">
+                <span class="section-tag">Engineering Disciplines</span>
+                <h3 class="heading-4">Core Competency Matrix</h3>
+                <p class="section-desc">Hands-on expertise across propulsion design, numerical modeling, advanced manufacturing, and launch operations.</p>
+            </div>
+
+            <div class="competency-grid">
+                <!-- Competency 1 -->
+                <div class="comp-card">
+                    <div class="comp-icon-box"><i class="fas fa-fire-flame-curved"></i></div>
+                    <div class="comp-title">Propulsion & Static Fire R&D</div>
+                    <ul class="comp-list">
+                        <li>Hybrid rocket motor design & paraffin grain geometry optimization</li>
+                        <li>Regression rate characterization & test stand design</li>
+                        <li>CFD nozzle erosion analysis with metallic fuel additives</li>
+                        <li>Solid propellant handling & static fire instrumentation</li>
+                        <li>Full launch operations & flight readiness clearance</li>
+                    </ul>
+                </div>
+
+                <!-- Competency 2 -->
+                <div class="comp-card">
+                    <div class="comp-icon-box"><i class="fas fa-drafting-compass"></i></div>
+                    <div class="comp-title">CAD, Simulation & FEA/CFD</div>
+                    <ul class="comp-list">
+                        <li>SolidWorks Certified Professional (CSWP) & Associate (CSWA)</li>
+                        <li>ANSYS Fluent: compressible supersonic flow & nozzle thermodynamics</li>
+                        <li>ANSYS Static Structural: thermal stress & pressure vessel cases</li>
+                        <li>Aerodynamic sounding rocket simulation in OpenRocket & XFOIL</li>
+                        <li>Production-ready weldment, sheet metal & GD&T drawings</li>
+                    </ul>
+                </div>
+
+                <!-- Competency 3 -->
+                <div class="comp-card">
+                    <div class="comp-icon-box"><i class="fas fa-microchip"></i></div>
+                    <div class="comp-title">Manufacturing, Avionics & Systems</div>
+                    <ul class="comp-list">
+                        <li>FDM additive manufacturing with high-strength structural skeletons</li>
+                        <li>Composite wet layup (fiberglass/epoxy airframe fabrication)</li>
+                        <li>ESP32 & LoRa telemetry systems for sounding rocket flight data</li>
+                        <li>CAMO airworthiness records & CAAM compliance verification</li>
+                        <li>Engineering project leadership & multi-institution STEM mentorship</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Research & Publications Section (Direct from Resume) -->
     <section class="publications-section" id="publications">
         <div class="w-container">
@@ -2080,7 +2548,13 @@
                         <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aeronautics, Astronautics and Aviation</span>
                     </div>
                     <h4 class="pub-title">Investigation on the Regression Rate of Additively Manufactured PLA Nested Skeleton for Hybrid Rocket Motor</h4>
-                    <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                    <div class="pub-footer-row">
+                        <div class="pub-authors">Yusuf Mahat, Abdul Hazim Abd Ghafar, Izham Izzat Ismail,
+Najihah Abd Razak, Muhammad Hanafi Azami </div>
+                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- JoAAA Paper 2 -->
@@ -2091,7 +2565,12 @@
                         <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aeronautics, Astronautics and Aviation</span>
                     </div>
                     <h4 class="pub-title">Analytical Investigation on Regression Rate of 3D-Printed PLA Doped with High Entropy Alloy Additives in Hybrid Rocket Motor</h4>
-                    <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                    <div class="pub-footer-row">
+                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- JoAAA Paper 3 -->
@@ -2102,7 +2581,12 @@
                         <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aeronautics, Astronautics and Aviation</span>
                     </div>
                     <h4 class="pub-title">Mechanical Characterization of Additively Manufactured PLA Nested Skeleton for Hybrid Rocket Motor</h4>
-                    <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                    <div class="pub-footer-row">
+                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- JoAAA Paper 4 -->
@@ -2113,7 +2597,12 @@
                         <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aeronautics, Astronautics and Aviation</span>
                     </div>
                     <h4 class="pub-title">Investigation on the Regression Rate and Structural Integrity for Additively Manufactured PLA Nested Skeleton for Hybrid Rocket Motor</h4>
-                    <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                    <div class="pub-footer-row">
+                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- JoAAA Paper 5 -->
@@ -2124,7 +2613,12 @@
                         <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aeronautics, Astronautics and Aviation</span>
                     </div>
                     <h4 class="pub-title">Effects of Multi-Port Geometries and Metallic Doping on the Combustion Performance of Sustainable PLA Hybrid Rocket Propellants</h4>
-                    <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                    <div class="pub-footer-row">
+                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- AEROS Journal Paper -->
@@ -2135,7 +2629,12 @@
                         <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aerospace Society Malaysia</span>
                     </div>
                     <h4 class="pub-title">CFD-Based Analysis of Nozzle Erosion in Hybrid Rocket Motors with Various Fuel Additives</h4>
-                    <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                    <div class="pub-footer-row">
+                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- IConRISES Conference -->
@@ -2146,7 +2645,12 @@
                         <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">International Conference on Recent Innovations in Sustainable Engineering</span>
                     </div>
                     <h4 class="pub-title">Sustainable Dual Thrust Hybrid Rocket Motor Using Polylactic Acid as Sustainer Fuel in Multilayered Tubular Fuel Grain</h4>
-                    <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                    <div class="pub-footer-row">
+                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
+                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- STEM Public Article -->
@@ -2156,127 +2660,11 @@
                         <span class="pub-year">e-Estidotmy (2025)</span>
                     </div>
                     <h4 class="pub-title">"Teknologi Roket yang Mampu Mengubah Dunia" — STEM Public Science Article</h4>
-                    <div class="pub-authors">M. Yusuf Bin Mahat · Transformative potential of national aerospace and rocket technology</div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Professional Engineering Experience (Kumar .exp-tab style) -->
-    <section class="experience" id="experience">
-        <div class="w-container">
-            <div class="section-header">
-                <span class="section-tag">Career History</span>
-                <h3 class="heading-4">Professional Experience</h3>
-                <p class="section-desc">Practical engineering roles spanning precision structural design, aircraft airworthiness oversight, research lab leadership, and independent production.</p>
-            </div>
-
-            <div class="exp-container">
-
-                <!-- Experience 1: Oldenburger Interior -->
-                <div class="exp-card-modern">
-                    <div class="exp-icon-col">
-                        <i class="fas fa-building-user"></i>
-                    </div>
-                    <div class="exp-main-col">
-                        <div class="exp-header-row">
-                            <h4 class="exp-role-title">Technical Engineer</h4>
-                            <span class="exp-date-badge">Aug 2025 – Present</span>
-                        </div>
-                        <div class="exp-company-sub">
-                            <span>Oldenburger Interior Sdn Bhd</span>
-                            <span class="exp-location-tag"><i class="fas fa-map-pin"></i> Sendayan, Negeri Sembilan</span>
-                        </div>
-                        <ul class="exp-bullets">
-                            <li>Developed 40+ detailed engineering production drawings and SolidWorks 3D models adhering to client architectural specifications and production-ready structural design standards, significantly reducing fabrication error rates.</li>
-                            <li>Utilized professional-level SolidWorks (CSWP) to create complex parametric assemblies, sheet metal components, weldment structures, and bill of materials (BOM) for custom fabrication.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 2: IIUM Rocket Team -->
-                <div class="exp-card-modern">
-                    <div class="exp-icon-col" style="background: #eff6ff; color: var(--accent);">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <div class="exp-main-col">
-                        <div class="exp-header-row">
-                            <h4 class="exp-role-title">Team Captain (2026) · Lead Design &amp; Simulation (2024–2025)</h4>
-                            <span class="exp-date-badge">2024 – 2026</span>
-                        </div>
-                        <div class="exp-company-sub">
-                            <span>IIUM Rocket Team (TEKNOFEST &amp; MRC)</span>
-                            <span class="exp-location-tag"><i class="fas fa-map-pin"></i> Gombak, Selangor</span>
-                        </div>
-                        <ul class="exp-bullets">
-                            <li>Serving as Team Captain (2026), leading the multi-disciplinary team through Critical Design Review (CDR) preparation for TEKNOFEST 2026 International (Category A4).</li>
-                            <li>Headed aerodynamic profiling, 3D CAD modeling, and ANSYS structural simulations for 1KM and sounding rockets, winning 3 Gold Medals at Malaysia Rocket Competition (MRC).</li>
-                            <li>Cleared the comprehensive Launch Readiness Review (LRR) conducted by international aerospace evaluators.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 3: Freelance CAD Designer -->
-                <div class="exp-card-modern">
-                    <div class="exp-icon-col">
-                        <i class="fas fa-cube"></i>
-                    </div>
-                    <div class="exp-main-col">
-                        <div class="exp-header-row">
-                            <h4 class="exp-role-title">Freelance CAD Designer &amp; 3D Printing Specialist</h4>
-                            <span class="exp-date-badge">Oct 2024 – Aug 2025</span>
-                        </div>
-                        <div class="exp-company-sub">
-                            <span>Self-Employed · Shopee Storefront</span>
-                            <span class="exp-location-tag"><i class="fas fa-laptop-code"></i> Remote</span>
-                        </div>
-                        <ul class="exp-bullets">
-                            <li>Designed 50+ custom 3D-printable products and engineering prototypes using SolidWorks, managing the complete workflow from client brief to print-ready STL/STEP files.</li>
-                            <li>Executed in-house FDM production, slicing optimization, mechanical tolerance verification, and quality control.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 4: Aerohandlers CAMO -->
-                <div class="exp-card-modern">
-                    <div class="exp-icon-col">
-                        <i class="fas fa-plane-circle-check"></i>
-                    </div>
-                    <div class="exp-main-col">
-                        <div class="exp-header-row">
-                            <h4 class="exp-role-title">Engineering Intern — CAMO Department</h4>
-                            <span class="exp-date-badge">Jul 2023 – Oct 2023</span>
-                        </div>
-                        <div class="exp-company-sub">
-                            <span>Aerohandlers Sdn Bhd</span>
-                            <span class="exp-location-tag"><i class="fas fa-map-pin"></i> Subang, Selangor</span>
-                        </div>
-                        <ul class="exp-bullets">
-                            <li>Reviewed commercial aircraft engine logbooks and maintenance records for major repair sign-off within a CAMO environment, verifying compliance with Civil Aviation Authority of Malaysia (CAAM) airworthiness directives.</li>
-                            <li>Managed ground support operations for 50+ aircraft movements, maintaining 100% safety protocol compliance throughout.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 5: DUMMY / EDITABLE WORK EXPERIENCE SLOT -->
-                <div class="exp-card-modern card-dummy">
-                    <div class="exp-icon-col" style="background: #fef3c7; color: #b45309; border-color: #fde68a;">
-                        <i class="fas fa-pen-nib"></i>
-                    </div>
-                    <div class="exp-main-col">
-                        <div class="exp-header-row">
-                            <h4 class="exp-role-title" style="color: #78350f;">[DUMMY / EDITABLE WORK EXPERIENCE]</h4>
-                            <span class="exp-date-badge" style="background: #fef3c7; color: #b45309; border-color: #fde68a;">[Date Range, e.g. 2026–Future]</span>
-                        </div>
-                        <div class="exp-company-sub" style="color: #b45309;">
-                            <span>[Your Next Role / Company Name]</span>
-                            <span class="dummy-badge"><i class="fas fa-marker"></i> Replace with your details later</span>
-                        </div>
-                        <ul class="exp-bullets">
-                            <li style="color: #92400e;"><strong>[Placeholder bullet point]:</strong> As requested, this dummy slot is ready for your additional or updated work experience details once finalized.</li>
-                            <li style="color: #92400e;"><strong>[Placeholder bullet point]:</strong> Detail your future project responsibilities, engineering deliverables, and technical impact here.</li>
-                        </ul>
+                    <div class="pub-footer-row">
+                        <div class="pub-authors">M. Yusuf Bin Mahat · Transformative potential of national aerospace and rocket technology</div>
+                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Article PDF">
+                            <i class="fas fa-file-pdf"></i> <span>Read Article (PDF)</span>
+                        </a>
                     </div>
                 </div>
 
@@ -2284,119 +2672,99 @@
         </div>
     </section>
 
-    <!-- Education & Certifications (Kumar .education style) -->
-    <section class="education" id="education">
-        <div class="w-container">
-            <div class="section-header">
-                <span class="section-tag">Academic Background</span>
-                <h3 class="heading-4">Education &amp; Credentials</h3>
-                <p class="section-desc">Rigorous engineering foundation in aerospace systems and professional industry certifications.</p>
-            </div>
 
-            <div class="edu-wrapper">
 
-                <!-- IIUM Bachelor -->
-                <div class="edu-card-modern">
-                    <div>
-                        <div class="edu-inst-logo"><i class="fas fa-graduation-cap"></i></div>
-                        <h4 class="edu-degree">Bachelor of Engineering — Mechanical-Aerospace (Honours)</h4>
-                        <div class="edu-school">International Islamic University Malaysia (IIUM)</div>
-                        <div class="edu-details">
-                            Graduated 2020 – 2024 · Gombak, Selangor<br>
-                            <strong>Relevant Coursework:</strong> Rocket Propulsion, Aerospace Propulsion, Aircraft Structures, Control Systems, Airworthiness, Computational Fluid Dynamics (CFD).
-                        </div>
-                    </div>
-                    <div>
-                        <span class="edu-cgpa-pill"><i class="fas fa-award"></i> CGPA: 3.15 / 4.0</span>
-                    </div>
-                </div>
-
-                <!-- IIUM Foundation -->
-                <div class="edu-card-modern">
-                    <div>
-                        <div class="edu-inst-logo"><i class="fas fa-school"></i></div>
-                        <h4 class="edu-degree">Foundation in Engineering &amp; Computer Sciences</h4>
-                        <div class="edu-school">Centre for Foundation Studies, IIUM</div>
-                        <div class="edu-details">
-                            Completed 2019 – 2020 · Gambang, Pahang<br>
-                            Intensive pre-university foundation covering advanced mathematics, physics, computing principles, and introduction to engineering mechanics.
-                        </div>
-                    </div>
-                    <div>
-                        <span class="edu-cgpa-pill"><i class="fas fa-check"></i> CGPA: 3.01 / 4.0</span>
-                    </div>
-                </div>
-
-                <!-- Dassault CSWP -->
-                <div class="edu-card-modern">
-                    <div>
-                        <div class="edu-inst-logo" style="background: #fef2f2; color: #dc2626;"><i class="fas fa-certificate"></i></div>
-                        <h4 class="edu-degree">CSWP — SolidWorks Certified Professional</h4>
-                        <div class="edu-school">Dassault Systèmes</div>
-                        <div class="edu-details">
-                            Demonstrated advanced expertise in parametric part modeling, complex assembly management, design modifications, and structural configuration.
-                        </div>
-                    </div>
-                    <div>
-                        <span class="edu-cgpa-pill" style="background: #fef2f2; color: #dc2626;"><i class="fas fa-shield-halved"></i> Globally Verified Professional</span>
-                    </div>
-                </div>
-
-                <!-- Dassault CSWA & DUMMY SLOT -->
-                <div class="edu-card-modern">
-                    <div>
-                        <div class="edu-inst-logo" style="background: #f0fdf4; color: #16a34a;"><i class="fas fa-award"></i></div>
-                        <h4 class="edu-degree">CSWA — SolidWorks Certified Associate</h4>
-                        <div class="edu-school">Dassault Systèmes</div>
-                        <div class="edu-details">
-                            Certified in fundamental mechanical CAD drafting, dimensioning, basic FEA analysis, and standard engineering practice.
-                        </div>
-                    </div>
-                    <div>
-                        <span class="edu-cgpa-pill" style="background: #f0fdf4; color: #16a34a;"><i class="fas fa-check-circle"></i> Associate Certified</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Awards & Honors Showcase -->
+    <!-- Certificates & Awards Section -->
     <section class="awards-section" id="awards">
         <div class="w-container">
             <div class="section-header">
-                <span class="section-tag">Recognition</span>
-                <h3 class="heading-4">Honors &amp; Competition Awards</h3>
-                <p class="section-desc">Track record of competitive success across national rocketry challenges and launch readiness evaluations.</p>
+                <span class="section-tag">Recognition &amp; Credentials</span>
+                <h3 class="heading-4">Certificates &amp; Awards</h3>
+                <p class="section-desc">Industry-standard mechanical CAD certifications and competitive national rocketry championships.</p>
             </div>
 
-            <div class="awards-grid">
-
-                <div class="award-tile">
-                    <div class="award-icon-circle">🥇</div>
-                    <div class="award-title">Gold Medal</div>
-                    <div class="award-sub">Malaysia Rocket Competition 2026<br><strong>1KM Rocket Category</strong></div>
+            <!-- Subsection 1: Professional Certifications -->
+            <div class="awards-subsection">
+                <div class="awards-subheading">
+                    <i class="fas fa-certificate"></i>
+                    <span>Professional Certifications</span>
                 </div>
+                <div class="cert-grid">
+                    <!-- CSWP Card -->
+                    <div class="cert-card">
+                        <div class="cert-badge-icon" style="background: #fef2f2; color: #dc2626;">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="cert-content">
+                            <div class="cert-title-row">
+                                <h4 class="cert-title">CSWP — SolidWorks Certified Professional</h4>
+                                <span class="cert-tag-pill" style="background: #fef2f2; color: #dc2626; border: 1px solid rgba(220, 38, 38, 0.25);">
+                                    <i class="fas fa-shield-halved"></i> Globally Verified
+                                </span>
+                            </div>
+                            <div class="cert-issuer">Dassault Systèmes</div>
+                            <p class="cert-desc">
+                                Demonstrated advanced expertise in parametric part modeling, complex assembly management, weldment structures, sheet metal design, design modifications, and structural configuration.
+                            </p>
+                        </div>
+                    </div>
 
-                <div class="award-tile">
-                    <div class="award-icon-circle">🥇</div>
-                    <div class="award-title">Gold Medal</div>
-                    <div class="award-sub">Malaysia Rocket Competition 2025<br><strong>CanSat Category</strong></div>
+                    <!-- CSWA Card -->
+                    <div class="cert-card">
+                        <div class="cert-badge-icon" style="background: #f0fdf4; color: #16a34a;">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="cert-content">
+                            <div class="cert-title-row">
+                                <h4 class="cert-title">CSWA — SolidWorks Certified Associate</h4>
+                                <span class="cert-tag-pill" style="background: #f0fdf4; color: #16a34a; border: 1px solid rgba(22, 163, 74, 0.25);">
+                                    <i class="fas fa-check-circle"></i> Associate Certified
+                                </span>
+                            </div>
+                            <div class="cert-issuer">Dassault Systèmes</div>
+                            <p class="cert-desc">
+                                Certified in fundamental mechanical CAD drafting, dimensioning, basic FEA stress analysis, and production engineering drawing practices.
+                            </p>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="award-tile">
-                    <div class="award-icon-circle">🥇</div>
-                    <div class="award-title">Gold Medal</div>
-                    <div class="award-sub">Malaysia Rocket Competition 2024<br><strong>1KM Rocket Category</strong></div>
-                </div>
-
-                <div class="award-tile">
-                    <div class="award-icon-circle" style="background: #f1f5f9; color: #64748b;">🥈</div>
-                    <div class="award-title">Silver Medal</div>
-                    <div class="award-sub">Malaysia Rocket Competition 2024<br><strong>1KM + CanSat Category</strong></div>
-                </div>
-
             </div>
+
+            <!-- Subsection 2: Competition Honors & Awards -->
+            <div class="awards-subsection">
+                <div class="awards-subheading">
+                    <i class="fas fa-trophy"></i>
+                    <span>Competition Honors &amp; Awards</span>
+                </div>
+                <div class="awards-grid">
+
+                    <div class="award-tile">
+                        <div class="award-icon-circle">🥇</div>
+                        <div class="award-title">Gold Medal</div>
+                        <div class="award-sub">Malaysia Rocket Competition 2026<br><strong>1KM Rocket Category</strong></div>
+                    </div>
+
+                    <div class="award-tile">
+                        <div class="award-icon-circle">🥇</div>
+                        <div class="award-title">Gold Medal</div>
+                        <div class="award-sub">Malaysia Rocket Competition 2025<br><strong>CanSat Category</strong></div>
+                    </div>
+
+                    <div class="award-tile">
+                        <div class="award-icon-circle">🥇</div>
+                        <div class="award-title">Gold Medal</div>
+                        <div class="award-sub">Malaysia Rocket Competition 2024<br><strong>1KM Rocket Category</strong></div>
+                    </div>
+
+                    <div class="award-tile">
+                        <div class="award-icon-circle" style="background: #f1f5f9; color: #64748b;">🥈</div>
+                        <div class="award-title">Silver Medal</div>
+                        <div class="award-sub">Malaysia Rocket Competition 2024<br><strong>1KM + CanSat Category</strong></div>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -2430,35 +2798,68 @@
                     <div class="about-photo-wrapper">
                         <img src="images/yusuf_profile.jpg" alt="Muhammad Yusuf Bin Mahat">
                     </div>
-                    <div class="about-card-name">Muhammad Yusuf</div>
-                    <div class="about-card-sub">Aerospace &amp; Propulsion Engineer</div>
 
-                    <div class="about-specs-list">
-                        <div class="spec-row">
-                            <span class="label">Degree:</span>
-                            <span class="val">BEng Mechanical-Aerospace</span>
+                    <div class="about-card-header">
+                        <div class="about-card-name">Muhammad Yusuf</div>
+                        <div class="about-card-sub"><i class="fas fa-rocket"></i> Aerospace &amp; Propulsion Engineer</div>
+                    </div>
+
+                    <div class="about-specs-grid">
+                        <div class="about-spec-row">
+                            <div class="about-spec-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="about-spec-info">
+                                <span class="about-spec-label">Degree</span>
+                                <span class="about-spec-val">MSc (Candidate) · BEng (Hons)</span>
+                            </div>
                         </div>
-                        <div class="spec-row">
-                            <span class="label">Alma Mater:</span>
-                            <span class="val">IIUM, Malaysia</span>
+
+                        <div class="about-spec-row">
+                            <div class="about-spec-icon"><i class="fas fa-university"></i></div>
+                            <div class="about-spec-info">
+                                <span class="about-spec-label">Alma Mater</span>
+                                <span class="about-spec-val">IIUM, Malaysia</span>
+                            </div>
                         </div>
-                        <div class="spec-row">
-                            <span class="label">CAD Level:</span>
-                            <span class="val">Dassault CSWP Certified</span>
+
+                        <div class="about-spec-row">
+                            <div class="about-spec-icon"><i class="fas fa-certificate"></i></div>
+                            <div class="about-spec-info">
+                                <span class="about-spec-label">CAD Level</span>
+                                <span class="about-spec-val" style="color: var(--primary);">Dassault CSWP Certified</span>
+                            </div>
                         </div>
-                        <div class="spec-row">
-                            <span class="label">Specialty:</span>
-                            <span class="val">Hybrid Rocket Motors &amp; FEA</span>
+
+                        <div class="about-spec-row">
+                            <div class="about-spec-icon"><i class="fas fa-fire-flame-curved"></i></div>
+                            <div class="about-spec-info">
+                                <span class="about-spec-label">Specialty</span>
+                                <span class="about-spec-val">Hybrid Rocket Motors &amp; FEA</span>
+                            </div>
                         </div>
-                        <div class="spec-row">
-                            <span class="label">Languages:</span>
-                            <span class="val">English (Proficient), Malay (Native)</span>
+
+                        <div class="about-spec-row">
+                            <div class="about-spec-icon"><i class="fas fa-language"></i></div>
+                            <div class="about-spec-info">
+                                <span class="about-spec-label">Languages</span>
+                                <span class="about-spec-val">English (Proficient), Malay (Native)</span>
+                            </div>
                         </div>
-                        <div class="spec-row">
-                            <span class="label">Relocation:</span>
-                            <span class="val" style="color: #16a34a;">Open to Relocate</span>
+
+                        <div class="about-spec-row">
+                            <div class="about-spec-icon" style="background: #f0fdf4; color: #16a34a;"><i class="fas fa-location-dot"></i></div>
+                            <div class="about-spec-info">
+                                <span class="about-spec-label">Relocation</span>
+                                <span class="about-spec-val" style="display: inline-flex; align-items: center; gap: 6px; color: #16a34a; font-weight: 700;">
+                                    <span class="status-dot"></span> Open to Relocate
+                                </span>
+                            </div>
                         </div>
                     </div>
+
+                    <a href="#contact" class="modern-hero-btn btn-featured" style="margin-top: 20px; width: 100%; justify-content: center; padding: 11px 18px; font-size: 0.92rem;">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Connect with Yusuf</span>
+                    </a>
                 </div>
 
             </div>
