@@ -865,6 +865,202 @@
             gap: 4px;
         }
 
+        /* Fix: Center the awards subsection headings */
+        .awards-subheading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .awards-subheading i {
+            display: inline-block;
+            text-align: center;
+        }
+
+        /* Fix: Software card logo sizing - prevent stretching */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            align-items: center;
+            justify-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .tech-card {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 120px;
+            height: 120px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--slate-800);
+            box-sizing: border-box;
+        }
+        .tech-card img {
+            max-height: 48px;
+            max-width: 90%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            object-position: center center;
+            filter: grayscale(15%);
+            transition: all 0.3s ease;
+        }
+        .tech-card .tech-fallback-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tech-card span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate-600);
+            text-align: center;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+
+        /* Fix: Certificate grid layout */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .cert-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+        .cert-badge-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            overflow: hidden;
+        }
+        .cert-badge-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .cert-content {
+            flex: 1;
+        }
+        .cert-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .cert-title {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+        }
+        .cert-issuer {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .cert-desc {
+            font-size: 0.86rem;
+            color: var(--slate-600);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .cert-tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Fix: Awards grid layout */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .award-tile {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+        .award-icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gold-bg);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 16px;
+        }
+        .award-title {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+        .award-sub {
+            font-size: 0.82rem;
+            color: var(--slate-600);
+        }
+
+        /* Responsive fixes */
+        @media (max-width: 1023px) {
+            .tech-grid { grid-template-columns: repeat(3, 1fr); }
+            .cert-grid { grid-template-columns: 1fr; }
+            .awards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 767px) {
+            .tech-grid { grid-template-columns: repeat(2, 1fr); }
+            .awards-grid { grid-template-columns: 1fr; }
+        }
+
         /* Experience Timeline (Kumar .exp-tab modernized) */
         .experience {
             padding: 90px 0 !important;
@@ -3160,5 +3356,4 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
     </script>
 </body>
 </html>
-
 
