@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>Muhammad Yusuf Bin Mahat | Aerospace & Propulsion Engineer Portfolio</title>
-    <meta name="description" content="Aerospace & Mechanical Engineer specializing in Hybrid Rocket Propulsion R&D, SolidWorks (CSWP), ANSYS Simulation, and IIUM Rocket Team Captain.">
+    <meta name="description" content="Aerospace & Mechanical Engineer specializing in Hybrid Rocket Research, SolidWorks (CSWP), ANSYS Simulation, and IIUM Rocket Team Captain.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/jpeg" href="images/yusuf_profile.jpg">
 
@@ -356,9 +356,9 @@
         /* Hero Button Grid */
         .hero-btn-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 14px;
-            max-width: 920px;
+            max-width: 960px;
             margin: 0 auto 40px;
         }
 
@@ -1993,7 +1993,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 </span>
             </div>
 
-            <!-- 4 Interactive Hero Buttons (Kumar style) -->
+            <!-- 6 Interactive Hero Buttons (Kumar style) -->
             <div class="hero-btn-grid">
                 <a href="#projects" class="modern-hero-btn btn-featured">
                     <i class="fas fa-rocket"></i>
@@ -2005,7 +2005,15 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 </a>
                 <a href="#publications" class="modern-hero-btn">
                     <i class="fas fa-book-open"></i>
-                    <span>6x Publications</span>
+                    <span>Publications</span>
+                </a>
+                <a href="docs/Muhammad_Yusuf_CV.pdf" target="_blank" class="modern-hero-btn" title="View / Download Curriculum Vitae PDF">
+                    <i class="fas fa-file-lines"></i>
+                    <span>CV (PDF)</span>
+                </a>
+                <a href="docs/CAD_Portfolio.pdf" target="_blank" class="modern-hero-btn" title="View / Download CAD Portfolio PDF">
+                    <i class="fas fa-cube"></i>
+                    <span>CAD Portfolio</span>
                 </a>
                 <a href="#contact" class="modern-hero-btn">
                     <i class="fas fa-paper-plane"></i>
@@ -2240,7 +2248,8 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                             <div class="edu-school">International Islamic University Malaysia (IIUM)</div>
                             <div class="edu-details" style="margin-top: 8px;">
                                 2025 – Ongoing · Gombak, Selangor<br>
-                                <strong>Research Title:</strong> Additively Manufactured Polylactic Acid Nested Skeleton Doped With Metallic Additives for Hybrid Rocket Fuel Grains<br>
+                                <strong>Research Title:</strong><br>
+                                <span style="font-weight: 400; color: var(--slate-700);">Additively Manufactured Polylactic Acid Nested Skeleton<br>Doped With Metallic Additives for Hybrid Rocket Fuel Grains</span><br><br>
                                 <strong>Relevant Coursework:</strong> Rocket Propulsion, Hybrid Rocket Research.
                             </div>
                         </div>
@@ -2299,16 +2308,15 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
             <!-- Project Filter Tabs -->
             <div class="project-filter-bar">
                 <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="propulsion">Propulsion R&amp;D</button>
+                <button class="filter-btn" data-filter="research">Propulsion R&amp;D</button>
                 <button class="filter-btn" data-filter="competition">Rocket Competitions</button>
                 <button class="filter-btn" data-filter="cad">CAD &amp; Production</button>
-                <button class="filter-btn" data-filter="stem">STEM Outreach</button>
-            </div>
+                            </div>
 
             <div class="projects-grid">
 
                 <!-- Project 1: Final Year Project -->
-                <div class="proj-card" data-category="propulsion">
+                <div class="proj-card" data-category="research">
                     <div class="proj-banner" style="background-image: url('images/61129d18cd4f3ff6355d97c8_127234.jpg');">
                         <span class="proj-badge-top">Lead Researcher · IIUM</span>
                         <div class="proj-banner-content">
@@ -2321,16 +2329,14 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                             Designed and static-fire tested a PLA nested skeleton structural reinforcement for paraffin hybrid rocket fuel grains using SolidWorks and ANSYS Static Structural. Solved the classic brittleness and structural slumping issues in paraffin grains.
                         </p>
                         <div class="proj-highlight-strip">
-                            <span class="highlight-chip metric-chip"><i class="fas fa-arrow-up"></i> +200% Strength</span>
-                            <span class="highlight-chip metric-chip"><i class="fas fa-bolt"></i> +40% Efficiency</span>
-                            <span class="highlight-chip">SolidWorks FEA</span>
-                            <span class="highlight-chip">ANSYS Structural</span>
+                            <span class="highlight-chip metric-chip">+200% Strength</span>
+                            <span class="highlight-chip metric-chip">+40% Efficiency</span>
+                            <span class="highlight-chip metric-chip">SolidWorks FEA</span>
                         </div>
                         <div class="proj-footer">
-                            <span style="font-size: 0.85rem; color: var(--slate-400); font-family: 'JetBrains Mono', monospace;">FYP-PRO-01</span>
-                            <button class="proj-action-btn" onclick="openModal('modal-fyp')">
-                                <span>View Details</span> <i class="fas fa-arrow-right"></i>
-                            </button>
+                            <a href="docs/Investigation on the Regression Rate of Additively Manufactured Polylactic Acid Nested Skeleton for Hybrid Rocket Motor.pdf" class="proj-action-btn" target="_blank">
+                                <span>View Report PDF</span> <i class="fas fa-file-pdf"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -2349,16 +2355,32 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                             Led aerodynamic design, trajectory analysis, and structural simulation for the IIUM team sounding rocket. Successfully cleared the rigorous Launch Readiness Review (LRR) by international aerospace evaluators. Currently captaining the team through Critical Design Review (CDR) for TEKNOFEST 2026.
                         </p>
                         <div class="proj-highlight-strip">
-                            <span class="highlight-chip metric-chip"><i class="fas fa-check-circle"></i> Cleared LRR</span>
-                            <span class="highlight-chip">OpenRocket 6DOF</span>
-                            <span class="highlight-chip">ANSYS Fluent</span>
-                            <span class="highlight-chip">Carbon / Glass Layup</span>
+                            <span class="highlight-chip metric-chip">OpenRocket 6DOF</span>
+                            <span class="highlight-chip metric-chip">ANSYS Fluent</span>
+                            <span class="highlight-chip metric-chip">Composite Layup</span>
                         </div>
-                        <div class="proj-footer">
-                            <span style="font-size: 0.85rem; color: var(--slate-400); font-family: 'JetBrains Mono', monospace;">TEKNO-A4</span>
-                            <button class="proj-action-btn" onclick="openModal('modal-tekno')">
-                                <span>View Details</span> <i class="fas fa-arrow-right"></i>
-                            </button>
+                        <div class="proj-reports">
+                            <div class="report-year">
+                                <strong>2026</strong>
+                                <div class="report-links">
+                                    <a href="docs/TEKNOFEST_2026_PDR_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> PDR Report</a>
+                                    <a href="docs/TEKNOFEST_2026_CDR_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> CDR Report</a>
+                                </div>
+                            </div>
+                            <div class="report-year">
+                                <strong>2025</strong>
+                                <div class="report-links">
+                                    <a href="docs/TEKNOFEST_2025_PDR_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> PDR Report</a>
+                                    <a href="docs/TEKNOFEST_2025_CDR_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> CDR Report</a>
+                                    <a href="docs/TEKNOFEST_2025_LRR_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> LRR Report</a>
+                                </div>
+                            </div>
+                            <div class="report-year">
+                                <strong>2024</strong>
+                                <div class="report-links">
+                                    <a href="docs/TEKNOFEST_2024_PDR_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> PDR Report</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2377,46 +2399,33 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                             Directed complete rocket lifecycle across 3 consecutive national competitions: motor grain sizing, stability margin calculation, structural fabrication, recovery ejection, and launch pad operations. Secured 1st place in 1KM and CanSat categories.
                         </p>
                         <div class="proj-highlight-strip">
-                            <span class="highlight-chip metric-chip"><i class="fas fa-trophy"></i> Gold 2024, 2025, 2026</span>
-                            <span class="highlight-chip">1KM Apogee</span>
-                            <span class="highlight-chip">CanSat Deployment</span>
-                            <span class="highlight-chip">Dual Ejection</span>
+                            <span class="highlight-chip metric-chip">1KM Apogee</span>
+                            <span class="highlight-chip metric-chip">CanSat Deployment</span>
+                            <span class="highlight-chip metric-chip">Dual Ejection</span>
                         </div>
-                        <div class="proj-footer">
-                            <span style="font-size: 0.85rem; color: var(--slate-400); font-family: 'JetBrains Mono', monospace;">MRC-CHAMP</span>
-                            <button class="proj-action-btn" onclick="openModal('modal-mrc')">
-                                <span>View Details</span> <i class="fas fa-arrow-right"></i>
-                            </button>
+                        <div class="proj-reports">
+                            <div class="report-year">
+                                <strong>2026</strong>
+                                <div class="report-links">
+                                    <a href="docs/MRC_2026_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> Competition Report</a>
+                                </div>
+                            </div>
+                            <div class="report-year">
+                                <strong>2025</strong>
+                                <div class="report-links">
+                                    <a href="docs/MRC_2025_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> Competition Report</a>
+                                </div>
+                            </div>
+                            <div class="report-year">
+                                <strong>2024</strong>
+                                <div class="report-links">
+                                    <a href="docs/MRC_2024_Report.pdf" class="proj-action-btn report-btn" target="_blank"><i class="fas fa-file-pdf"></i> Competition Report</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 4: STEM Solid Rocket Motor Program -->
-                <div class="proj-card" data-category="stem">
-                    <div class="proj-banner" style="background-image: url('images/611286b30d959ad6c5f279c6_photo-1446776877081-d282a0f896e2.jpeg');">
-                        <span class="proj-badge-top">Project Lead &amp; Mentor</span>
-                        <div class="proj-banner-content">
-                            <h3>STEM Solid Rocket Motor Initiative</h3>
-                            <p>2024 – 2026 · IIUM Rocket Lab / MTC Defence / Qretive Lab</p>
-                        </div>
-                    </div>
-                    <div class="proj-body">
-                        <p class="proj-desc">
-                            Spearheaded industry-academia collaborative training delivering hands-on rocket propulsion education to over 30 university and pre-university engineering students. Topics spanned solid propellant chemistry, nozzle design, and 3D printed motor casings.
-                        </p>
-                        <div class="proj-highlight-strip">
-                            <span class="highlight-chip metric-chip"><i class="fas fa-users"></i> 30+ Students</span>
-                            <span class="highlight-chip">MTC Defence Partner</span>
-                            <span class="highlight-chip">Hands-on Static Fire</span>
-                        </div>
-                        <div class="proj-footer">
-                            <span style="font-size: 0.85rem; color: var(--slate-400); font-family: 'JetBrains Mono', monospace;">STEM-MTC</span>
-                            <button class="proj-action-btn" onclick="openModal('modal-stem')">
-                                <span>View Details</span> <i class="fas fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- Project 5: Production CAD Engineering (Oldenburger & Freelance) -->
                 <div class="proj-card" data-category="cad">
@@ -2535,7 +2544,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
             <div class="section-header">
                 <span class="section-tag">Academic Output</span>
                 <h3 class="heading-4">Research &amp; Publications</h3>
-                <p class="section-desc">Six peer-reviewed journal papers and conference proceedings focusing on hybrid rocket propulsion, PLA nested grain regression, and nozzle erosion CFD.</p>
+                <p class="section-desc">Peer-reviewed journal papers and conference proceedings focusing on hybrid rocket propulsion, PLA nested grain regression, and sustainable aerospace engineering.</p>
             </div>
 
             <div class="pub-grid">
@@ -2574,22 +2583,6 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     </div>
                 </div>
 
-                <!-- JoAAA Paper 3 -->
-                <div class="pub-item">
-                    <div class="pub-meta-line">
-                        <span class="pub-journal-badge">Journal (JoAAA)</span>
-                        <span class="pub-year">Peer-Reviewed</span>
-                        <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aeronautics, Astronautics and Aviation</span>
-                    </div>
-                    <h4 class="pub-title">Mechanical Characterization of Additively Manufactured PLA Nested Skeleton for Hybrid Rocket Motor</h4>
-                    <div class="pub-footer-row">
-                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
-                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
-                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
-                        </a>
-                    </div>
-                </div>
-
                 <!-- JoAAA Paper 4 -->
                 <div class="pub-item">
                     <div class="pub-meta-line">
@@ -2601,38 +2594,6 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <div class="pub-footer-row">
                         <div class="pub-authors">Izham Izzat Ismail, Yusuf Mahat, Firdaus Abdul Razak, Muhammad Hanafi Azami.</div>
                         <a href="docs/Investigation On the Regression Rate and Structural Integrity for Additively Manufactured Polylactic Acid Nested Skeleton for Hybrid Rocket Motor.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
-                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- JoAAA Paper 5 -->
-                <div class="pub-item">
-                    <div class="pub-meta-line">
-                        <span class="pub-journal-badge">Journal (JoAAA)</span>
-                        <span class="pub-year">Peer-Reviewed</span>
-                        <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aeronautics, Astronautics and Aviation</span>
-                    </div>
-                    <h4 class="pub-title">Effects of Multi-Port Geometries and Metallic Doping on the Combustion Performance of Sustainable PLA Hybrid Rocket Propellants</h4>
-                    <div class="pub-footer-row">
-                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
-                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
-                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- AEROS Journal Paper -->
-                <div class="pub-item">
-                    <div class="pub-meta-line">
-                        <span class="pub-journal-badge" style="background: #e0e7ff; color: #3730a3;">Journal (AEROS)</span>
-                        <span class="pub-year">Peer-Reviewed</span>
-                        <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aerospace Society Malaysia</span>
-                    </div>
-                    <h4 class="pub-title">CFD-Based Analysis of Nozzle Erosion in Hybrid Rocket Motors with Various Fuel Additives</h4>
-                    <div class="pub-footer-row">
-                        <div class="pub-authors">M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
-                        <a href="#" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
                             <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
                         </a>
                     </div>
@@ -2893,7 +2854,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
 
                         <div class="form-group">
                             <label class="form-label" for="contactSubject">Subject</label>
-                            <input type="text" id="contactSubject" class="form-input" placeholder="e.g. Propulsion R&D Inquiry / Career Opportunity">
+                            <input type="text" id="contactSubject" class="form-input" placeholder="e.g. Research Inquiry / Career Opportunity">
                         </div>
 
                         <div class="form-group">
@@ -2983,7 +2944,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
         // Modal Content Database
         const projectData = {
             'modal-fyp': {
-                tag: 'Hybrid Rocket Propulsion R&D · IIUM',
+                tag: 'Hybrid Rocket Research · IIUM',
                 title: 'Paraffin Hybrid Rocket Fuel Grain Research',
                 html: `
                     <p><strong>Lead Researcher:</strong> Muhammad Yusuf Bin Mahat | <strong>Supervisor:</strong> Assoc. Prof. Ir. Ts. Dr. Muhammad Hanafi Azami</p>
@@ -3038,25 +2999,6 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                         </div>
                     </div>
                     <p><strong>System Highlights:</strong> Dual-deployment parachute recovery mechanism, electronic barometric altimeter deployment triggers, and LoRa ground telemetry packet logging.</p>
-                `
-            },
-            'modal-stem': {
-                tag: 'Industry-Academia Collaboration',
-                title: 'STEM Solid Rocket Motor Program',
-                html: `
-                    <p><strong>Partners:</strong> IIUM Rocket Lab · MTC Defence · Qretive Lab</p>
-                    <p>Collaborative initiative designed to mentor the next generation of aerospace engineers in Malaysia through practical solid rocket motor design and testing.</p>
-                    <div class="modal-metrics-grid">
-                        <div class="modal-metric-cell">
-                            <strong>30+ Students</strong>
-                            <span>Trained in propulsion theory</span>
-                        </div>
-                        <div class="modal-metric-cell">
-                            <strong>Live Fires</strong>
-                            <span>Static test stand verification</span>
-                        </div>
-                    </div>
-                    <p>Conducted workshops at CFS IIUM and physics symposia covering nozzle divergence angles, throat erosion parameters, and propellant safety handling.</p>
                 `
             },
             'modal-cad': {
@@ -3181,3 +3123,4 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
     </script>
 </body>
 </html>
+
