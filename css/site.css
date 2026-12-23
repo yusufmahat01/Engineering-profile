@@ -31,8 +31,9 @@
   --ground: #dfe7ee;
   --paper: #fff;
   --gold: #f6c200;
-  --gold-deep: #ffd433;
+  --gold-lift: #ffd433;
   --ink: var(--navy);
+  --on-ink: #fff;
   --ink-2: #42566c;
   --rule: #b9c6d2;
   --focus: var(--navy);
@@ -75,7 +76,7 @@ section { scroll-margin-top: -12px; }
 ::selection { background: var(--gold); color: var(--navy); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
 
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
 a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 
 h1, h2 { font-family: var(--wide); font-stretch: 125%; font-weight: 720; letter-spacing: -.024em; line-height: 1.04; text-wrap: balance; }
@@ -93,7 +94,7 @@ p { text-wrap: pretty; max-width: 68ch; }
 .skip:focus { top: 8px; }
 
 /* Navy fields switch the ink */
-.intro, .research, .contact { --ink: #fff; --ink-2: #b9c7d6; --rule: #35506e; --focus: var(--gold); background: var(--navy); color: var(--ink); }
+.intro, .research, .contact { --ink: #fff; --on-ink: var(--navy); --ink-2: #b9c7d6; --rule: #35506e; --focus: var(--gold); background: var(--navy); color: var(--ink); }
 
 /* ---------- Buttons and document links ---------- */
 .button {
@@ -103,11 +104,10 @@ p { text-wrap: pretty; max-width: 68ch; }
   font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer;
 }
 .button svg, .pager svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
-.button:hover { background: var(--ink); color: var(--navy); }
-.hero .button:hover { color: #fff; }
+.button:hover { background: var(--ink); color: var(--on-ink); }
 .button:active { transform: translateY(1px); }
 .button.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
-.button.gold:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: var(--navy); }
+.button.gold:hover { background: var(--gold-lift); border-color: var(--gold-lift); color: var(--navy); }
 
 .copy { min-width: 212px; }
 /* Set by the script once the page has painted, so nothing fades in from browser defaults */
@@ -115,7 +115,7 @@ p { text-wrap: pretty; max-width: 68ch; }
 .live :is(.sheet, .thumbs) img { transition: opacity .16s; }
 
 .doc { display: inline-block; padding-block: 5px; font-weight: 560; text-decoration: none; }
-.doc span { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.doc span { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
 .doc:hover span { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 .doc small { color: var(--ink-2); font-weight: 420; white-space: nowrap; }
 
@@ -134,7 +134,7 @@ p { text-wrap: pretty; max-width: 68ch; }
 .menu-button { padding-inline: 14px; border: 2px solid var(--navy); border-radius: 4px; background: none; cursor: pointer; }
 #menu a[aria-current] { box-shadow: inset 0 -3px var(--gold); }
 
-@media (max-width: 53.6875em) {
+@media (max-width: 53.749em) {
   #menu { inset: calc(var(--bar) + 4px) var(--gutter) auto auto; width: min(260px, 80vw); margin: 0; padding: 8px 20px; border: 0; border-radius: 4px; background: var(--navy); color: #fff; box-shadow: 0 18px 40px -12px rgb(10 31 58 / .5); }
   #menu a { display: flex; min-height: 50px; font-size: 1.125rem; --focus: var(--gold); }
   #menu a + a { border-top: 1px solid #35506e; }
@@ -144,8 +144,8 @@ p { text-wrap: pretty; max-width: 68ch; }
 @media (min-width: 53.75em) {
   .menu-button { display: none; }
   #menu { position: static; display: flex; gap: clamp(14px, 2vw, 30px); margin: 0 8px 0 0; padding: 0; border: 0; background: none; color: inherit; }
-  #menu a:hover { box-shadow: inset 0 -3px var(--navy); }
-  #menu a[aria-current]:hover { box-shadow: inset 0 -3px var(--gold); }
+  #menu a:hover { box-shadow: inset 0 -2px var(--navy); }
+  #menu a[aria-current] { box-shadow: inset 0 -3px var(--gold), inset 0 -5px var(--navy); }
 }
 
 /* ---------- Hero ---------- */
@@ -201,7 +201,7 @@ p { text-wrap: pretty; max-width: 68ch; }
 .spec > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 6px; }
 .spec > div + div { border-top: 1px solid var(--rule); }
 .spec dt { color: var(--ink-2); }
-.spec dd { font-weight: 620; font-variant-numeric: tabular-nums; }
+.spec dd { white-space: nowrap; font-weight: 620; font-variant-numeric: tabular-nums; }
 .docs { display: grid; justify-items: start; align-content: start; }
 .proof { display: grid; gap: 28px 20px; margin-top: clamp(56px, 7vw, 104px); }
 .proof img { width: 100%; }
@@ -250,14 +250,15 @@ figcaption { margin-top: 10px; color: var(--ink-2); font-size: 1rem; line-height
 .marks { position: relative; height: 62px; }
 .marks li { container-type: inline-size; position: absolute; left: calc(var(--a) * .1%); width: calc((var(--b) - var(--a)) * .1%); height: 100%; color: var(--ink-2); font-size: .9375rem; line-height: 1.3; text-align: center; white-space: nowrap; }
 .marks li::after { content: ""; position: absolute; inset: auto 1px 6px; height: 9px; border: solid currentColor; border-width: 0 1px 1px; }
-.marks span { display: block; }
+.marks span, .marks b { display: block; position: relative; left: 50%; width: max-content; transform: translateX(calc(-50% + var(--s, 0px))); }
 .marks b { font-weight: 420; }
+.marks .off :is(span, b) { visibility: hidden; }
+.ready .marks { will-change: transform; }
 .marks .on { color: var(--navy); font-weight: 680; }
 .marks .on::after { border-width: 0 2px 3px; border-color: var(--navy) var(--navy) var(--gold); }
-/* A narrow bay shows only its length, until it is the chosen one.
+/* Without the script a narrow bay shows only its length.
    Screen only: Chrome prints blank pages when a container query is active */
-@media screen { @container (max-width: 128px) { .marks li:not(.on) span { display: none; } .marks li:not(.on) b { display: block; margin-top: 1.3em; } } }
-.marks .on span { position: relative; left: 50%; width: max-content; transform: translateX(-50%); }
+@media screen { @container (max-width: 128px) { .loupe:not(.ready) .marks span { display: none; } .loupe:not(.ready) .marks b { margin-top: 1.3em; } } }
 .readout { margin-top: 28px; }
 .ready .readout { display: grid; gap: 24px var(--gap); }
 .loupe:not(.ready) .bays { columns: 2 320px; column-gap: var(--gap); }
@@ -369,7 +370,7 @@ tbody tr:hover { background: var(--navy-lift); }
   .stand { display: none; }
   .mail { font-size: min(5rem, min(100cqw - 2 * var(--gutter), var(--max)) / 20); }
   .head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
-  .research .head { align-items: start; }
+  .research .head, .fleet .head { align-items: start; }
   .craft-info { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); }
   .proof { grid-template-columns: 3.46fr 1fr; }
   .more { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
@@ -380,7 +381,6 @@ tbody tr:hover { background: var(--navy-lift); }
   .jobs > li { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); }
   .did { grid-column: 2; }
   .paper-list li { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .table col:first-child { width: 17%; }
   .set-docs { display: flex; flex-wrap: wrap; gap: 4px 32px; }
 }
 @media (min-width: 62.5em) {
@@ -392,13 +392,13 @@ tbody tr:hover { background: var(--navy-lift); }
   .did { grid-column: auto; }
   .credits { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
-@media (max-width: 62.4375em) {
+@media (max-width: 62.499em) {
   .thumbs { position: relative; display: flex; gap: 10px; margin-inline: calc(-1 * var(--gutter)); padding: 6px var(--gutter) 14px; overflow-x: auto; scrollbar-width: thin; }
   .thumbs li { flex: 0 0 132px; }
 }
 
 /* ---------- Phone ---------- */
-@media (max-width: 47.4375em) {
+@media (max-width: 47.499em) {
   .craft-art, .metre { display: none; }
   .craft:first-child { padding-top: 20px; }
   .hero h1 { font-size: calc((100cqw - 2 * var(--gutter)) / 10.6); }

@@ -28,6 +28,7 @@
   /* Loupe: a window that runs along the rocket and enlarges the section drawing */
   const loupe = document.querySelector('.loupe');
   const slider = loupe.querySelector('.window');
+  const lens = loupe.querySelector('.lens');
   const marks = [...loupe.querySelectorAll('.marks li')];
   const notes = [...loupe.querySelectorAll('.bay')];
   const picks = notes.map((note, i) => {
@@ -44,6 +45,8 @@
   let at = wide.matches ? 469 : 377; // a bay with plenty to see at each zoom
   let bay = -1;
   let frame = 0;
+  let lensWidth = 0;
+  let labels = [];
 
   function show(centre) {
     at = clamp(centre, view / 2, 1000 - view / 2);
@@ -57,12 +60,48 @@
       const d = Math.max(a - at, at - b, 0);
       if (d < gap) { gap = d; best = i; }
     });
-    if (best === bay) return;
-    bay = best;
-    notes.forEach((n, i) => { n.hidden = i !== bay; });
-    marks.forEach((m, i) => m.classList.toggle('on', i === bay));
-    picks.forEach((b, i) => b.setAttribute('aria-pressed', i === bay));
-    slider.setAttribute('aria-valuetext', notes[bay].querySelector('h3').textContent.replace(/\s+/g, ' ').trim());
+    if (best !== bay) {
+      bay = best;
+      notes.forEach((n, i) => { n.hidden = i !== bay; });
+      marks.forEach((m, i) => m.classList.toggle('on', i === bay));
+      picks.forEach((b, i) => b.setAttribute('aria-pressed', i === bay));
+      slider.setAttribute('aria-valuetext', notes[bay].querySelector('h3').textContent.replace(/\s+/g, ' ').trim());
+      measure();
+    }
+    setLabels(left);
+  }
+
+  /* A label stays over the part of its bay that is in view. One without room hides: a cut 477 mm would read as 77 mm. */
+  function setLabels(left) {
+    const px = lensWidth / view;
+    const shift = (i, from, to) => {
+      const [a, b] = span(i);
+      const centre = ((a + b) / 2 - left) * px;
+      const half = labels[i] / 2;
+      const fits = to - from >= labels[i];
+      const goal = fits ? clamp(centre, from + half, to - half) : clamp((from + to) / 2, half + 4, lensWidth - half - 4);
+      marks[i].style.setProperty('--s', `${goal - centre}px`);
+      marks[i].classList.toggle('off', !fits && i !== bay);
+      return goal;
+    };
+    const room = (i) => [clamp((span(i)[0] - left) * px, 0, lensWidth) + 4, clamp((span(i)[1] - left) * px, 0, lensWidth) - 4];
+    const chosen = shift(bay, ...room(bay));
+    const reach = labels[bay] / 2 + 14;
+    marks.forEach((_, i) => {
+      const [from, to] = room(i);
+      if (i < bay) shift(i, from, Math.min(to, chosen - reach));
+      if (i > bay) shift(i, Math.max(from, chosen + reach), to);
+    });
+  }
+
+  function measure() {
+    lensWidth = lens.clientWidth;
+    labels = marks.map((m) => Math.max(...[...m.children].map((e) => e.offsetWidth)));
+  }
+
+  function refit() {
+    measure();
+    setLabels(at - view / 2);
   }
 
   function glide(to) {
@@ -102,6 +141,8 @@
   loupe.classList.add('ready');
   wide.addEventListener('change', size);
   size();
+  new ResizeObserver(refit).observe(lens);
+  document.fonts.ready.then(refit);
 
   /* Drawing set: thumbnails and arrows change the large sheet */
   const set = document.querySelector('.drawings');
