@@ -26,7 +26,7 @@ Read next to the CV (`docs/Muhammad_Yusuf_CV.pdf`). Readers know the vocabulary 
 
 ## Capabilities and Constraints
 
-- Static site: one `index.html`, hosted on GitHub Pages from `main`. No server, so there is no contact form: the page offers email, WhatsApp and LinkedIn.
+- Static site: one `index.html`, hosted on GitHub Pages from `main`. No server, so the contact form only prepares an email in the visitor's own mail app.
 - Aerospace leads; CAD and fabrication come second (confirmed by Yusuf, Dec 2026).
 - Oldenburger Interior: Aug 2025 to Nov 2026 (confirmed).
 - TEKNOFEST 2026 finished at CDR (confirmed). TEKNOFEST 2025 reached the flight readiness review (its file is named LRR).
@@ -40,6 +40,10 @@ Read next to the CV (`docs/Muhammad_Yusuf_CV.pdf`). Readers know the vocabulary 
 - Final-year project report, three journal papers, one conference paper, one magazine article, nine competition reports, seven certificates: `docs/`
 - Measured results (FYP report): concentric PLA skeleton raised Young's modulus by 202.64% and regression rate by 48.28% against pure paraffin.
 - Do not fabricate testimonials, employers, performance figures or flight results.
+
+## Look
+
+The owner wants the layout of the original site (same sections, same order, card grids) with a plain, professional finish. An experimental redesign was rejected in December 2026.
 
 ## Product Principles
 
