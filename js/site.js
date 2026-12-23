@@ -41,7 +41,7 @@
   const span = (i) => [+notes[i].dataset.from, +notes[i].dataset.to];
   const mid = (i) => (span(i)[0] + span(i)[1]) / 2;
   let view = 250;
-  let at = 469;
+  let at = wide.matches ? 469 : 377; // a bay with plenty to see at each zoom
   let bay = -1;
   let frame = 0;
 
