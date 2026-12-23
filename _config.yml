@@ -1,0 +1,6 @@
+# GitHub Pages turns Markdown files into web pages. These are working notes, so keep them off the site.
+exclude:
+  - README.md
+  - PRODUCT.md
+  - DESIGN.md
+  - assets/img/SOURCES.md
