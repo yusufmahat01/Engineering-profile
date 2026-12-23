@@ -22,14 +22,14 @@ Every claim opens onto its own evidence: the design review report, the dimension
 
 ## Operating Context
 
-Read next to the CV (`docs/Muhammad_Yusuf_CV.pdf`). Readers know the vocabulary of design reviews (PDR, CDR, LRR), CAD drawings and static-fire tests.
+Read next to the CV (`docs/Muhammad_Yusuf_CV.pdf`). Readers know the vocabulary of design reviews (PDR, CDR, FRR), CAD drawings and static-fire tests.
 
 ## Capabilities and Constraints
 
 - Static site: one `index.html`, hosted on GitHub Pages from `main`. No server, so there is no contact form: the page offers email, WhatsApp and LinkedIn.
 - Aerospace leads; CAD and fabrication come second (confirmed by Yusuf, Dec 2026).
 - Oldenburger Interior: Aug 2025 to Nov 2026 (confirmed).
-- TEKNOFEST 2026 finished at CDR (confirmed). TEKNOFEST 2025 reached LRR.
+- TEKNOFEST 2026 finished at CDR (confirmed). TEKNOFEST 2025 reached the flight readiness review (its file is named LRR).
 - Malaysia Rocket Competition: gold 2025, gold and silver 2024. Took part in 2026 without a medal (confirmed).
 - MSc: thesis submitted, viva pending.
 

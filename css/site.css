@@ -80,7 +80,7 @@ a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 
 h1, h2 { font-family: var(--wide); font-stretch: 125%; font-weight: 720; letter-spacing: -.024em; line-height: 1.04; text-wrap: balance; }
 h1, h2 { margin-left: -.045em; }
-h2 { font-size: clamp(1.9rem, 1.1rem + 2.9vw, 3.5rem); }
+h2 { font-size: min(clamp(1.9rem, 1.1rem + 2.9vw, 3.5rem), 13vw); }
 h3 { font-family: var(--wide); font-stretch: 112%; font-weight: 680; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.008em; text-wrap: balance; }
 p { text-wrap: pretty; max-width: 68ch; }
 
@@ -254,8 +254,10 @@ figcaption { margin-top: 10px; color: var(--ink-2); font-size: 1rem; line-height
 .marks b { font-weight: 420; }
 .marks .on { color: var(--navy); font-weight: 680; }
 .marks .on::after { border-width: 0 2px 3px; border-color: var(--navy) var(--navy) var(--gold); }
-/* Screen only: Chrome prints blank pages when a container query is active */
-@media screen { @container (max-width: 128px) { .marks span { display: none; } .marks b { display: block; margin-top: 1.3em; } } }
+/* A narrow bay shows only its length, until it is the chosen one.
+   Screen only: Chrome prints blank pages when a container query is active */
+@media screen { @container (max-width: 128px) { .marks li:not(.on) span { display: none; } .marks li:not(.on) b { display: block; margin-top: 1.3em; } } }
+.marks .on span { position: relative; left: 50%; width: max-content; transform: translateX(-50%); }
 .readout { margin-top: 28px; }
 .ready .readout { display: grid; gap: 24px var(--gap); }
 .loupe:not(.ready) .bays { columns: 2 320px; column-gap: var(--gap); }
