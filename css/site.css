@@ -237,7 +237,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   .bar, .skip, .filters, .hero .actions, form, .place img { display: none; }
-  .split > h2 { position: static; }
+  .split { display: block; }
+  .split > h2 { position: static; margin-bottom: 14px; break-after: avoid; }
   section, .hero { padding-block: 20px; }
   .fire { margin-bottom: 20px; }
   .project, .row, .papers li { break-inside: avoid; }

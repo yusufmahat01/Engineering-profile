@@ -9,13 +9,17 @@
     if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
   });
 
-  /* Mark the section on screen */
+  /* Mark the section on screen: the last one whose top is within 200px of the window's top */
   const links = [...menu.querySelectorAll('a[href^="#"]')];
-  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-    const link = links.find((a) => a.hash === `#${e.target.id}`);
-    if (e.isIntersecting) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
-  }), { rootMargin: '-40% 0px -59% 0px' });
-  links.forEach((a) => seen.observe(document.querySelector(a.hash)));
+  const mark = () => {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const passed = links.filter((a) => atEnd || document.querySelector(a.hash).getBoundingClientRect().top <= 200);
+    const now = passed[passed.length - 1];
+    links.forEach((a) => { if (a === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
 
   /* Project filter */
   const filters = [...document.querySelectorAll('.filters button')];
