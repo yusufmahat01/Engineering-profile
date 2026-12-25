@@ -1,0 +1,48 @@
+/*! Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.
+   This is a small copy that holds only the icons used on this website. */
+@font-face{font-family:"site-icons-solid";font-style:normal;font-weight:900;font-display:block;src:url("icons-solid.woff2") format("woff2")}
+@font-face{font-family:"site-icons-brands";font-style:normal;font-weight:400;font-display:block;src:url("icons-brands.woff2") format("woff2")}
+.fas,.fab{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto}
+.fas{font-family:"site-icons-solid";font-weight:900}
+.fab{font-family:"site-icons-brands";font-weight:400}
+.fa-arrow-right::before{content:"\f061"}
+.fa-award::before{content:"\f559"}
+.fa-bars::before{content:"\f0c9"}
+.fa-bolt::before{content:"\f0e7"}
+.fa-book-open::before{content:"\f518"}
+.fa-briefcase::before{content:"\f0b1"}
+.fa-certificate::before{content:"\f0a3"}
+.fa-chart-line::before{content:"\f201"}
+.fa-check::before{content:"\f00c"}
+.fa-cube::before{content:"\f1b2"}
+.fa-drafting-compass::before{content:"\f568"}
+.fa-envelope::before{content:"\f0e0"}
+.fa-file-lines::before{content:"\f15c"}
+.fa-file-pdf::before{content:"\f1c1"}
+.fa-fire-flame-curved::before{content:"\f7e4"}
+.fa-globe::before{content:"\f0ac"}
+.fa-graduation-cap::before{content:"\f19d"}
+.fa-hourglass-half::before{content:"\f252"}
+.fa-language::before{content:"\f1ab"}
+.fa-laptop-code::before{content:"\f5fc"}
+.fa-layer-group::before{content:"\f5fd"}
+.fa-leaf::before{content:"\f06c"}
+.fa-link::before{content:"\f0c1"}
+.fa-linkedin::before{content:"\f08c"}
+.fa-location-dot::before{content:"\f3c5"}
+.fa-map-pin::before{content:"\f276"}
+.fa-microchip::before{content:"\f2db"}
+.fa-paper-plane::before{content:"\f1d8"}
+.fa-phone::before{content:"\f095"}
+.fa-plane::before{content:"\f072"}
+.fa-python::before{content:"\f3e2"}
+.fa-rocket::before{content:"\f135"}
+.fa-satellite::before{content:"\f7bf"}
+.fa-satellite-dish::before{content:"\f7c0"}
+.fa-school::before{content:"\f549"}
+.fa-times::before{content:"\f00d"}
+.fa-trophy::before{content:"\f091"}
+.fa-university::before{content:"\f19c"}
+.fa-user-graduate::before{content:"\f501"}
+.fa-whatsapp::before{content:"\f232"}
+.fa-wind::before{content:"\f72e"}
