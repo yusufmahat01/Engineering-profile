@@ -3,17 +3,30 @@
 <head>
     <meta charset="utf-8">
     <title>Muhammad Yusuf Bin Mahat | Aerospace & Propulsion Engineer Portfolio</title>
-    <meta name="description" content="Aerospace & Mechanical Engineer specializing in Hybrid Rocket Research, SolidWorks (CSWP), ANSYS Simulation, and IIUM Rocket Team Captain.">
+    <meta name="description" content="Aerospace & Mechanical Engineer specializing in Hybrid Rocket Research, SolidWorks (CSWP), ANSYS Simulation, and former IIUM Rocket Team Captain.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/jpeg" href="assets/images/yusuf_profile.jpg">
+    <link rel="canonical" href="https://yusufmahat01.github.io/Engineering-profile/">
+
+    <!-- Preview card when the link is shared (WhatsApp, LinkedIn, Facebook, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yusufmahat01.github.io/Engineering-profile/">
+    <meta property="og:title" content="Muhammad Yusuf Bin Mahat | Aerospace &amp; Propulsion Engineer Portfolio">
+    <meta property="og:description" content="Hybrid rocket research, SolidWorks (CSWP) design and ANSYS simulation. Projects, papers, certificates and CV.">
+    <meta property="og:image" content="https://yusufmahat01.github.io/Engineering-profile/assets/images/web/share.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Static firing of a hybrid rocket motor, with the name Muhammad Yusuf Bin Mahat, Aerospace &amp; Mechanical Engineer">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Font Awesome: only the icons this page uses. To add an icon, add it to the font files first. -->
+    <link href="assets/fonts/icons.css" rel="stylesheet">
 
     <!-- Base Webflow CSS from Kumar template -->
 
@@ -121,7 +134,7 @@
             align-items: center;
             gap: 6px;
             font-size: 0.72rem;
-            color: #16a34a;
+            color: #15803d;
             font-weight: 600;
             white-space: nowrap;
         }
@@ -313,6 +326,7 @@
         /* Hero Social Bar */
         .hero-social-row {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: center;
             gap: 16px;
@@ -455,6 +469,12 @@
             letter-spacing: 0.5px;
             color: var(--slate-600);
             margin-top: 4px;
+        }
+
+        /* Side margin for tablets and small laptops */
+        .w-container {
+            padding-left: 24px;
+            padding-right: 24px;
         }
 
         /* Section Headings */
@@ -1199,7 +1219,7 @@
 
         .exp-location-tag {
             font-size: 0.85rem;
-            color: var(--slate-400);
+            color: var(--slate-600);
             display: flex;
             align-items: center;
             gap: 4px;
@@ -1278,7 +1298,7 @@
 
         .pub-year {
             font-size: 0.82rem;
-            color: var(--slate-400);
+            color: var(--slate-600);
             font-family: 'JetBrains Mono', monospace;
         }
 
@@ -1327,6 +1347,25 @@
             color: #ef4444;
             font-size: 0.95rem;
             transition: transform 0.2s ease;
+        }
+
+        .pub-pdf-btn.doi-btn i {
+            color: var(--accent);
+        }
+
+        .pub-pdf-btn.doi-btn {
+            padding: 6px 11px;
+        }
+
+        .pub-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        @media (min-width: 768px) {
+            .pub-authors { flex: 1 1 0; }
+            .pub-links { flex: none; }
         }
 
         .pub-pdf-btn:hover {
@@ -1620,8 +1659,8 @@
         }
 
         .about-photo-wrapper {
-            width: 120px;
-            height: 120px;
+            width: 170px;
+            height: 170px;
             border-radius: 50%;
             margin: 0 auto 16px;
             overflow: hidden;
@@ -1851,6 +1890,22 @@
             border-bottom: 1px solid var(--slate-200);
         }
 
+        .location-map-wrap {
+            position: relative;
+            line-height: 0;
+        }
+
+        .location-map-credit {
+            position: absolute;
+            right: 0;
+            bottom: 1px;
+            padding: 2px 6px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #334155;
+            font-size: 0.62rem;
+            line-height: 1.3;
+        }
+
         .location-card-content {
             padding: 24px;
         }
@@ -1889,6 +1944,12 @@
             font-weight: 600;
             font-size: 0.95rem;
             transition: all 0.25s ease;
+        }
+
+        .direct-btn.whatsapp-btn {
+            grid-column: 1 / -1;
+            background: #15803d;
+            color: #ffffff;
         }
 
         .direct-btn.linkedin-btn {
@@ -2111,13 +2172,106 @@
             .w-container { padding-left: 16px; padding-right: 16px; }
             .hero-social-row { flex-wrap: wrap; gap: 10px; }
             .heading { font-size: 2.3rem !important; }
-            .hero-btn-grid { grid-template-columns: 1fr; }
-            .tech-grid { grid-template-columns: repeat(2, 1fr); }
             .cert-grid { grid-template-columns: 1fr; }
-            .cert-card { flex-direction: column; }
             .awards-grid { grid-template-columns: 1fr; }
             .pub-footer-row { flex-direction: column; align-items: flex-start; }
-            .exp-card-modern { flex-direction: column; }
+
+            /* Shorter page on phones: smaller gaps, logos and icons beside the titles */
+            html { scroll-padding-top: 38px; }
+            .hero { padding-top: 100px !important; padding-bottom: 44px !important; }
+            .heading-3 { font-size: 0.76rem !important; letter-spacing: 1.2px !important; margin-bottom: 14px !important; }
+            .hero .heading { margin-top: 0 !important; }
+            .hero-tagline { margin-bottom: 20px; }
+            .hero-social-row { gap: 8px; margin-bottom: 22px; }
+            .hero-btn-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 0; }
+            .modern-hero-btn { padding: 13px 8px; }
+
+            .experience, .education, .key-projects, .about-me, .contact-form, .technical { padding: 50px 0 !important; }
+            .competency-section, .publications-section, .awards-section { padding: 50px 0; }
+            .section-header { margin-bottom: 26px; }
+            .section-tag { margin-bottom: 0; }
+            .heading-4 { font-size: 2rem !important; line-height: 1.15 !important; margin-top: 10px !important; margin-bottom: 0 !important; }
+            .section-desc { font-size: 1rem; line-height: 1.5; margin: 10px 0 0; }
+
+            .exp-container { gap: 14px; }
+            .exp-card-modern { display: block; padding: 18px; }
+            .exp-icon-col { float: left; width: 58px; height: 58px; padding: 6px; margin: 0 14px 8px 0; }
+            .exp-header-row { gap: 8px; }
+            .exp-title-group { gap: 6px; }
+            .exp-company-sub { flex-wrap: wrap; gap: 2px 8px; margin-bottom: 0; }
+            .exp-bullets { clear: both; margin-top: 0; padding-top: 10px; }
+            .exp-bullets li { line-height: 1.5; margin-bottom: 6px; }
+            .exp-bullets li:last-child { margin-bottom: 0; }
+
+            .tech-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .tech-card { height: 100px; min-height: 100px; padding: 10px 6px; gap: 8px; }
+            .tech-card img { max-height: 40px; }
+
+            .edu-wrapper { gap: 14px; }
+            .edu-card-modern { padding: 18px; }
+            .edu-inst-logo { float: left; margin: 0 14px 8px 0; }
+            .edu-degree { margin-top: 0; }
+            .edu-school { overflow: hidden; }
+            .edu-details { clear: both; line-height: 1.5; }
+            .edu-cgpa-pill { margin-top: 10px; }
+
+            .project-filter-bar { gap: 8px; margin-bottom: 22px; }
+            .filter-btn { padding: 8px 13px; font-size: 0.82rem; }
+            .projects-grid { gap: 16px; }
+            .proj-banner { height: 160px; }
+            .proj-body { padding: 16px 18px 18px; }
+            .proj-desc { margin: 0 0 14px; line-height: 1.5; text-align: left; }
+            .proj-highlight-strip { gap: 6px; margin-bottom: 14px; }
+            .proj-footer { padding-top: 14px; }
+            .report-year { display: grid; grid-template-columns: 48px 1fr; align-items: center; margin-top: 6px; }
+            .report-links { display: flex; flex-wrap: wrap; gap: 6px; }
+            .report-btn { padding: 7px 11px; }
+
+            .competency-grid { gap: 14px; }
+            .comp-card { padding: 18px; }
+            .comp-icon-box { float: left; width: 46px; height: 46px; font-size: 1.3rem; margin: 0 14px 0 0; }
+            .comp-title { display: flex; align-items: center; min-height: 46px; margin-bottom: 12px; line-height: 1.2; }
+            .comp-list { clear: both; }
+            .comp-list li { margin-bottom: 5px; line-height: 1.45; }
+            .comp-list li:last-child { margin-bottom: 0; }
+
+            .pub-grid { gap: 12px; }
+            .pub-item { padding: 16px; }
+            .pub-meta-line { gap: 4px 10px; margin-bottom: 6px; }
+            .pub-title { font-size: 1rem; line-height: 1.4; margin-bottom: 0; }
+            .pub-footer-row { margin-top: 10px; padding-top: 10px; gap: 8px; }
+
+            .awards-subsection { margin-bottom: 30px; }
+            .awards-subheading { font-size: 1.2rem; margin-bottom: 14px; }
+            .cert-grid, .awards-grid { gap: 10px; }
+            .cert-card { align-items: center; gap: 14px; padding: 14px; }
+            .cert-badge-icon { width: 52px; height: 52px; }
+            .cert-content { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; }
+            .cert-title { font-size: 1rem; line-height: 1.2; }
+            .cert-title-row { margin-bottom: 3px; }
+            .cert-issuer { font-size: 0.84rem; margin-bottom: 0; }
+            .cert-content > div:last-child { grid-column: 2; grid-row: 1 / span 2; margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+            .cert-content .proj-action-btn { padding: 7px 10px !important; }
+            .award-tile { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; padding: 14px; text-align: left; }
+            .award-icon-circle { grid-row: 1 / span 2; align-self: center; width: 48px; height: 48px; font-size: 1.4rem; margin: 0; }
+            .award-title { margin-bottom: 2px; }
+
+            .about-grid-wrapper { gap: 24px; }
+            .about-text-col h4 { margin-top: 0; }
+            .about-text-col p { font-size: 1rem; line-height: 1.6; margin: 0 0 14px; text-align: left; }
+            .about-text-col p:last-child { margin-bottom: 0; }
+            .about-card-col { padding: 22px 18px; }
+            .about-specs-grid { gap: 7px; }
+            .about-spec-row { padding: 7px 10px; }
+
+            .contact-layout { gap: 20px; }
+            .form-box { padding: 20px 18px; }
+            .form-group { margin-bottom: 14px; }
+            .form-label { margin-bottom: 6px; }
+            .location-card { margin-bottom: 14px; }
+            .location-card-content { padding: 16px 18px; }
+            .direct-btn { padding: 12px 10px; }
+            .footer { padding: 34px 0 !important; }
         }
     </style>
 </head>
@@ -2179,6 +2333,10 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                     <i class="fas fa-envelope"></i>
                     <span>yusufmahat01@gmail.com</span>
                 </a>
+                <a href="https://wa.me/60143874773" target="_blank" rel="noopener" class="social-chip">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
                 <a href="https://linkedin.com/in/yusufmahat" target="_blank" class="social-chip">
                     <i class="fab fa-linkedin"></i>
                     <span>LinkedIn Profile</span>
@@ -2195,7 +2353,11 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
 
             <!-- 6 Interactive Hero Buttons (Kumar style) -->
             <div class="hero-btn-grid">
-                <a href="#projects" class="modern-hero-btn btn-featured">
+                <a href="docs/Muhammad_Yusuf_CV.pdf" target="_blank" class="modern-hero-btn btn-featured" title="View / Download Curriculum Vitae PDF">
+                    <i class="fas fa-file-lines"></i>
+                    <span>View CV</span>
+                </a>
+                <a href="#projects" class="modern-hero-btn">
                     <i class="fas fa-rocket"></i>
                     <span>Key Projects</span>
                 </a>
@@ -2206,10 +2368,6 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 <a href="#publications" class="modern-hero-btn">
                     <i class="fas fa-book-open"></i>
                     <span>Publications</span>
-                </a>
-                <a href="docs/Muhammad_Yusuf_CV.pdf" target="_blank" class="modern-hero-btn" title="View / Download Curriculum Vitae PDF">
-                    <i class="fas fa-file-lines"></i>
-                    <span>CV (PDF)</span>
                 </a>
                 <a href="docs/CAD_Portfolio.pdf" target="_blank" class="modern-hero-btn" title="View / Download CAD Portfolio PDF">
                     <i class="fas fa-cube"></i>
@@ -2236,7 +2394,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 <!-- Experience 1: Oldenburger Interior -->
                 <div class="exp-card-modern">
                     <div class="exp-icon-col">
-                        <img src="assets/images/oldenburger.jpeg" alt="Oldenburger Interior" class="exp-company-logo">
+                        <img loading="lazy" src="assets/images/web/oldenburger.webp" alt="Oldenburger Interior" class="exp-company-logo">
                     </div>
                     <div class="exp-main-col">
                         <div class="exp-header-row">
@@ -2266,7 +2424,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 <!-- Experience 2: Freelance CAD Designer -->
                 <div class="exp-card-modern">
                     <div class="exp-icon-col">
-                        <img src="assets/images/Shoppe.jpeg" alt="Shopee Storefront" class="exp-company-logo">
+                        <img loading="lazy" src="assets/images/web/shopee.webp" alt="Shopee Storefront" class="exp-company-logo">
                     </div>
                     <div class="exp-main-col">
                         <div class="exp-header-row">
@@ -2294,7 +2452,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 <!-- Experience 3: Aerohandlers CAMO -->
                 <div class="exp-card-modern">
                     <div class="exp-icon-col">
-                        <img src="assets/images/aerohandlers.jpeg" alt="Aerohandlers CAMO" class="exp-company-logo">
+                        <img loading="lazy" src="assets/images/web/aerohandlers.webp" alt="Aerohandlers CAMO" class="exp-company-logo">
                     </div>
                     <div class="exp-main-col">
                         <div class="exp-header-row">
@@ -2334,44 +2492,44 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
             <div class="tech-grid">
                 <!-- ANSYS -->
                 <div class="tech-card" title="ANSYS Fluent & Static Structural (CFD & FEA)">
-                    <img src="assets/images/ansys.png" alt="ANSYS">
+                    <img loading="lazy" src="assets/images/web/ansys.webp" alt="ANSYS">
                     <span>ANSYS Fluent / FEA</span>
                 </div>
 
                 <!-- SolidWorks -->
                 <div class="tech-card" title="SolidWorks Professional (CSWP & CSWA Certified)">
-                    <img src="assets/images/Solidworks.jpeg" alt="SolidWorks">
+                    <img loading="lazy" src="assets/images/web/solidworks.webp" alt="SolidWorks">
                     <span>SolidWorks (CSWP)</span>
                 </div>
 
                 <!-- OpenRocket -->
                 <div class="tech-card" title="OpenRocket 6DOF Sounding Rocket Trajectory Simulator">
-                    <img src="assets/images/OpenRocket_logo.png" alt="OpenRocket">
+                    <img loading="lazy" src="assets/images/web/openrocket-logo.webp" alt="OpenRocket">
                     <span>OpenRocket Sim</span>
                 </div>
 
                 <!-- MATLAB Simulink -->
                 <div class="tech-card" title="MATLAB & Simulink Numerical Analysis">
-                    <img src="assets/images/Matlab_Logo.png" alt="MATLAB Simulink">
+                    <img loading="lazy" src="assets/images/web/matlab.webp" alt="MATLAB Simulink">
                     <span>MATLAB / Simulink</span>
                 </div>
 
                 <!-- AutoCAD -->
                 <div class="tech-card" title="AutoCAD 2D Drafting & Production Schematics">
-                    <img src="assets/images/autocad.png" alt="AutoCAD" style="max-height: 60px;">
+                    <img loading="lazy" src="assets/images/web/autocad.webp" alt="AutoCAD" style="max-height: 60px;">
                     <span>AutoCAD</span>
                 </div>
 
                 <!-- CATIA -->
                 <div class="tech-card" title="CATIA 3D Design & Manufacturing">
-                    <img src="assets/images/Catia.png" alt="CATIA" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img loading="lazy" src="assets/images/web/catia.webp" alt="CATIA" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <div class="tech-fallback-icon" style="display: none;"><i class="fas fa-cube"></i></div>
                     <span>CATIA</span>
                 </div>
 
                 <!-- Fusion 360 & Onshape -->
                 <div class="tech-card" title="Autodesk Fusion 360 & Onshape Cloud CAD">
-                    <img src="assets/images/Onshape_logo_full.png" alt="Fusion 360">
+                    <img loading="lazy" src="assets/images/web/onshape.webp" alt="Fusion 360">
                     <span>Fusion 360 / Onshape</span>
                 </div>
 
@@ -2429,7 +2587,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
                         <div style="flex: 1; min-width: min(280px, 100%);">
                             <div class="edu-inst-logo" style="background: #eff6ff; color: var(--accent); overflow: hidden;">
-                                <img src="assets/images/iium_masters_school.jpg" alt="IIUM Master School Image" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <img loading="lazy" src="assets/images/web/iium.webp" alt="IIUM Master School Image" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <i class="fas fa-user-graduate" style="display: none;"></i>
                             </div>
                             <div style="display: inline-block; padding: 2px 10px; background: rgba(37, 99, 235, 0.1); color: var(--accent); border-radius: 9999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Current Postgraduate Degree</div>
@@ -2452,7 +2610,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 <div class="edu-card-modern">
                     <div>
                         <div class="edu-inst-logo" style="overflow: hidden;">
-                            <img src="assets/images/iium_masters_school.jpg" alt="IIUM Bachelor School Image" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img loading="lazy" src="assets/images/web/iium.webp" alt="IIUM Bachelor School Image" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <i class="fas fa-graduation-cap" style="display: none;"></i>
                         </div>
                         <h4 class="edu-degree">Bachelor of Engineering — Mechanical-Aerospace (Honours)</h4>
@@ -2471,7 +2629,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 <div class="edu-card-modern">
                     <div>
                         <div class="edu-inst-logo" style="overflow: hidden;">
-                            <img src="assets/images/iium_masters_school.jpg" alt="IIUM Foundation School Image" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img loading="lazy" src="assets/images/web/iium.webp" alt="IIUM Foundation School Image" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <i class="fas fa-school" style="display: none;"></i>
                         </div>
                         <h4 class="edu-degree">Foundation in Engineering & Computer Sciences</h4>
@@ -2512,7 +2670,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
 
                 <!-- Project 1: Final Year Project -->
                 <div class="proj-card" data-category="research">
-                    <div class="proj-banner" style="background-image: url('assets/images/static_fire.jpg');">
+                    <div class="proj-banner" style="background-image: url('assets/images/web/static-fire.webp');">
                         <span class="proj-badge-top">Lead Researcher · IIUM</span>
                         <div class="proj-banner-content">
                             <h3>Hybrid Rocket Fuel Grain Research</h3>
@@ -2524,7 +2682,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                             Designed and static-fire tested a PLA nested skeleton structural reinforcement for paraffin hybrid rocket fuel grains using SolidWorks and ANSYS Static Structural. Solved the classic brittleness and structural slumping issues in paraffin grains.
                         </p>
                         <div class="proj-highlight-strip">
-                            <span class="highlight-chip metric-chip">Rocket Propulsionh</span>
+                            <span class="highlight-chip metric-chip">Rocket Propulsion</span>
                             <span class="highlight-chip metric-chip">Hybrid Rocket</span>
                             <span class="highlight-chip metric-chip">Additive Manufacturing</span>
                         </div>
@@ -2538,7 +2696,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
 
                 <!-- Project 2: TEKNOFEST Rocket -->
                 <div class="proj-card" data-category="competition">
-                    <div class="proj-banner" style="background-image: url('assets/images/openrocket.png');">
+                    <div class="proj-banner" style="background-image: url('assets/images/web/openrocket.webp');">
                         <span class="proj-badge-top">Team Captain (2026)</span>
                         <div class="proj-banner-content">
                             <h3>TEKNOFEST International Rocket</h3>
@@ -2547,7 +2705,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                     </div>
                     <div class="proj-body">
                         <p class="proj-desc">
-                            Led aerodynamic design, trajectory analysis, and structural simulation for the IIUM team sounding rocket. Successfully cleared until Launch Readiness Review (LRR) by international aerospace evaluators. Currently captaining the team through Critical Design Review (CDR) for TEKNOFEST 2026.
+                            Led aerodynamic design, trajectory analysis, and structural simulation for the IIUM team sounding rocket. Successfully cleared until Launch Readiness Review (LRR) by international aerospace evaluators. Captained the team through Critical Design Review (CDR) for TEKNOFEST 2026.
                         </p>
                         <div class="proj-highlight-strip">
                             <span class="highlight-chip metric-chip">Sounding Rocket</span>
@@ -2582,7 +2740,7 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
 
                 <!-- Project 3: Malaysia Rocket Competition -->
                 <div class="proj-card" data-category="competition">
-                    <div class="proj-banner" style="background-image: url('assets/images/MRC 2024.jpeg');">
+                    <div class="proj-banner" style="background-image: url('assets/images/web/mrc-launch.webp'); background-position: center 76%;">
                         <span class="proj-badge-top gold-badge">🥇 2x Gold &amp; 1x Silver</span>
                         <div class="proj-banner-content">
                             <h3>Malaysia Rocket Competition (MRC)</h3>
@@ -2622,28 +2780,29 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                 </div>
 
 
-                <!-- Project 5: Production CAD Engineering (Oldenburger & Freelance) -->
+                <!-- Project 4: Hybrid Rocket Motor Test Bed -->
                 <div class="proj-card" data-category="cad">
-                    <div class="proj-banner" style="background-image: url('assets/images/Screenshot 2026-11-26 143227.png');">
-                        <span class="proj-badge-top">OpenSource</span>
+                    <div class="proj-banner" style="background-image: url('assets/images/web/test-bed.webp');">
+                        <span class="proj-badge-top">IIUM Propulsion Lab</span>
                         <div class="proj-banner-content">
-                            <h3>Gazebo</h3>
-                            <p>2024 – Present · SolidWorks CSWP</p>
+                            <h3>Hybrid Rocket Motor Test Bed</h3>
+                            <p>Static Firing Test Stand · CNC Milling &amp; Lathe</p>
                         </div>
                     </div>
                     <div class="proj-body">
                         <p class="proj-desc">
-                            Personal project to build a Gazebo with proper Drawing, Dimension, BOM and cost, Guide and Actual Product.
+                            Metal test stand for static firing hybrid rocket motors, taken from design to CNC milling and lathe work. Eight smooth bearings and a groove guide the motor tray, while a load cell, thermocouples and pressure transmitters record thrust, temperature and pressure.
                         </p>
                         <div class="proj-highlight-strip">
-                            <span class="highlight-chip metric-chip">Opensource</span>
-                            <span class="highlight-chip">Furniture</span>
-                            <span class="highlight-chip">Wood</span>
-
+                            <span class="highlight-chip metric-chip">Static Firing</span>
+                            <span class="highlight-chip metric-chip">CNC Machining</span>
+                            <span class="highlight-chip metric-chip">Data Acquisition</span>
                         </div>
                         <div class="proj-footer">
-                            <span style="font-size: 0.85rem; color: var(--slate-400); font-family: 'JetBrains Mono', monospace;">CAD-PROD</span>
-                            <button class="proj-action-btn" onclick="openModal('modal-cad')">
+                            <a href="docs/FYP_Report.pdf#page=58" class="proj-action-btn" target="_blank">
+                                <span>View Report PDF</span> <i class="fas fa-file-pdf"></i>
+                            </a>
+                            <button class="proj-action-btn" onclick="openModal('modal-testbed')">
                                 <span>View Details</span> <i class="fas fa-arrow-right"></i>
                             </button>
                         </div>
@@ -2727,9 +2886,14 @@ Aerospace engineer specializing in <strong>R&amp;D and Design</strong>, with str
                     <div class="pub-footer-row">
                         <div class="pub-authors">Yusuf Mahat, Abdul Hazim Abd Ghafar, Izham Izzat Ismail,
 Najihah Abd Razak, Muhammad Hanafi Azami </div>
-                        <a href="docs/Investigation on the Regression Rate of Additively Manufactured Polylactic Acid Nested Skeleton for Hybrid Rocket Motor.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
-                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
-                        </a>
+                        <div class="pub-links">
+                            <a href="https://doi.org/10.6125/JoAAA.202503_57%283S%29.17" class="pub-pdf-btn doi-btn" target="_blank" rel="noopener" title="Official DOI: 10.6125/JoAAA.202503_57(3S).17">
+                                <i class="fas fa-link"></i> <span>DOI</span>
+                            </a>
+                            <a href="docs/Investigation on the Regression Rate of Additively Manufactured Polylactic Acid Nested Skeleton for Hybrid Rocket Motor.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                                <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -2744,10 +2908,25 @@ Najihah Abd Razak, Muhammad Hanafi Azami </div>
                     <div class="pub-footer-row">
                         <div class="pub-authors">Najihah Abd Razak, Izham Izzat Ismail, Abdul Hazim Abd Ghafar,
 Yusuf Mahat, Muhammad Hanafi Azami</div>
-                        <a href="docs/Analytical Investigation on Regression Rate of 3D-Printed Polylactic Acid Doped with High Entropy Alloys Additives in Hybrid Rocket Motor.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
-                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
-                        </a>
+                        <div class="pub-links">
+                            <a href="https://doi.org/10.6125/JoAAA.202503_57%283S%29.05" class="pub-pdf-btn doi-btn" target="_blank" rel="noopener" title="Official DOI: 10.6125/JoAAA.202503_57(3S).05">
+                                <i class="fas fa-link"></i> <span>DOI</span>
+                            </a>
+                            <a href="docs/Analytical Investigation on Regression Rate of 3D-Printed Polylactic Acid Doped with High Entropy Alloys Additives in Hybrid Rocket Motor.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                                <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                            </a>
+                        </div>
                     </div>
+                </div>
+
+                <!-- JoAAA Paper 3 -->
+                <div class="pub-item">
+                    <div class="pub-meta-line">
+                        <span class="pub-journal-badge">Journal (JoAAA)</span>
+                        <span class="pub-year">Peer-Reviewed</span>
+                        <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aeronautics, Astronautics and Aviation</span>
+                    </div>
+                    <h4 class="pub-title">Mechanical Characterization of Additively Manufactured PLA Nested Skeleton for Hybrid Rocket Motor</h4>
                 </div>
 
                 <!-- JoAAA Paper 4 -->
@@ -2760,10 +2939,24 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <h4 class="pub-title">Investigation on the Regression Rate and Structural Integrity for Additively Manufactured PLA Nested Skeleton for Hybrid Rocket Motor</h4>
                     <div class="pub-footer-row">
                         <div class="pub-authors">Izham Izzat Ismail, Yusuf Mahat, Firdaus Abdul Razak, Muhammad Hanafi Azami.</div>
-                        <a href="docs/Investigation On the Regression Rate and Structural Integrity for Additively Manufactured Polylactic Acid Nested Skeleton for Hybrid Rocket Motor.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
-                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
-                        </a>
+                        <div class="pub-links">
+                            <a href="https://doi.org/10.6125/JoAAA.202609_58%289%29.06" class="pub-pdf-btn doi-btn" target="_blank" rel="noopener" title="Official DOI: 10.6125/JoAAA.202609_58(9).06">
+                                <i class="fas fa-link"></i> <span>DOI</span>
+                            </a>
+                            <a href="docs/Investigation On the Regression Rate and Structural Integrity for Additively Manufactured Polylactic Acid Nested Skeleton for Hybrid Rocket Motor.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                                <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                            </a>
+                        </div>
                     </div>
+                </div>
+
+                <!-- AEROS Journal Paper -->
+                <div class="pub-item">
+                    <div class="pub-meta-line">
+                        <span class="pub-journal-badge">Journal (AEROS)</span>
+                        <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Journal of Aerospace Society Malaysia</span>
+                    </div>
+                    <h4 class="pub-title">CFD-Based Analysis of Nozzle Erosion in Hybrid Rocket Motors With Various Fuel Additives</h4>
                 </div>
 
                 <!-- IConRISES Conference -->
@@ -2776,9 +2969,14 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <h4 class="pub-title">Sustainable Dual Thrust Hybrid Rocket Motor Using Polylactic Acid as Sustainer Fuel in Multilayered Tubular Fuel Grain</h4>
                     <div class="pub-footer-row">
                         <div class="pub-authors">Mukri Najmi, M. Yusuf Bin Mahat, M. Hanafi Azami, et al.</div>
-                        <a href="docs/Sustainable Dual Thrust Hybrid Rocket Motor Using Polylactic Acid as Sustainer Fuel in Multilayered Tubular Fuel Grain.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
-                            <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
-                        </a>
+                        <div class="pub-links">
+                            <a href="https://doi.org/10.2991/978-94-6463-920-9_11" class="pub-pdf-btn doi-btn" target="_blank" rel="noopener" title="Official DOI: 10.2991/978-94-6463-920-9_11">
+                                <i class="fas fa-link"></i> <span>DOI</span>
+                            </a>
+                            <a href="docs/Sustainable Dual Thrust Hybrid Rocket Motor Using Polylactic Acid as Sustainer Fuel in Multilayered Tubular Fuel Grain.pdf" class="pub-pdf-btn" target="_blank" title="Download / View Paper PDF">
+                                <i class="fas fa-file-pdf"></i> <span>View Paper (PDF)</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -2822,7 +3020,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <!-- CSWP Card -->
                     <div class="cert-card">
                         <div class="cert-badge-icon" style="background: #fef2f2; color: #dc2626; overflow: hidden;">
-                            <img src="assets/images/SOLIDWORKS DESIGN - PROFESSIONAL.png" alt="CSWP Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img loading="lazy" src="assets/images/web/badge-cswp.webp" alt="CSWP Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <i class="fas fa-award" style="display: none;"></i>
                         </div>
                         <div class="cert-content">
@@ -2841,7 +3039,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <!-- CSWA Card -->
                     <div class="cert-card">
                         <div class="cert-badge-icon" style="background: #f0fdf4; color: #16a34a; overflow: hidden;">
-                            <img src="assets/images/SOLIDWORKS DESIGN - ASSOCIATE.png" alt="CSWA Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img loading="lazy" src="assets/images/web/badge-cswa.webp" alt="CSWA Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <i class="fas fa-certificate" style="display: none;"></i>
                         </div>
                         <div class="cert-content">
@@ -2860,7 +3058,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <!-- Sustainability Associate Card -->
                     <div class="cert-card">
                         <div class="cert-badge-icon" style="background: #ecfdf5; color: #047857; overflow: hidden;">
-                            <img src="assets/images/ASSOCIATE - SUSTAINABILITY.png" alt="Sustainability Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img loading="lazy" src="assets/images/web/badge-sustainability.webp" alt="Sustainability Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <i class="fas fa-leaf" style="display: none;"></i>
                         </div>
                         <div class="cert-content">
@@ -2879,7 +3077,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <!-- Additive Manufacturing Associate Card -->
                     <div class="cert-card">
                         <div class="cert-badge-icon" style="background: #eff6ff; color: #1d4ed8; overflow: hidden;">
-                            <img src="assets/images/ASSOCIATE - ADDITIVE MANUFACTURING.png" alt="Additive Manufacturing Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img loading="lazy" src="assets/images/web/badge-additive.webp" alt="Additive Manufacturing Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <i class="fas fa-cube" style="display: none;"></i>
                         </div>
                         <div class="cert-content">
@@ -2898,7 +3096,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <!-- Simulation Associate Card -->
                     <div class="cert-card">
                         <div class="cert-badge-icon" style="background: #fdf4ff; color: #c026d3; overflow: hidden;">
-                            <img src="assets/images/ASSOCIATE - SIMULATION.png" alt="Simulation Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img loading="lazy" src="assets/images/web/badge-simulation.webp" alt="Simulation Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <i class="fas fa-chart-line" style="display: none;"></i>
                         </div>
                         <div class="cert-content">
@@ -2917,7 +3115,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <!-- Electrical Design Associate Card -->
                     <div class="cert-card">
                         <div class="cert-badge-icon" style="background: #fefce8; color: #ca8a04; overflow: hidden;">
-                            <img src="assets/images/ASSOCIATE - ELECTRICAL.png" alt="Electrical Design Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img loading="lazy" src="assets/images/web/badge-electrical.webp" alt="Electrical Design Certificate" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <i class="fas fa-bolt" style="display: none;"></i>
                         </div>
                         <div class="cert-content">
@@ -2965,7 +3163,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                         <div class="award-icon-circle">🥇</div>
                         <div class="award-title">Gold Medal</div>
 
-                        <div class="award-sub">Malaysia Rocket Competition 2025<br><strong>CanSat Category</strong></div>
+                        <div class="award-sub">Malaysia Rocket Competition 2025<br><strong>CanSat Category · Team Mentor</strong></div>
                     </div>
 
                     <div class="award-tile">
@@ -3004,14 +3202,14 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                         I studied Mechanical-Aerospace Engineering at IIUM, where I worked on hybrid rocket propulsion. One problem I tackled was paraffin fuel grain brittleness. My team designed a 3D-printed PLA nested skeleton, which raised structural integrity by 200% and improved combustion efficiency by 40%.
                     </p>
                     <p>
-                         I captained the university's sounding rocket team at TEKNOFEST and won multiple Gold Medals at the Malaysia Rocket Competition. Today I work as a Technical Engineer at Oldenburger Interior while leading the IIUM 2026 TEKNOFEST campaign. I use SolidWorks design (CSWP) and ANSYS Fluent and Structural simulation to build aerospace systems that handle extreme loads.
+                         I captained the university's sounding rocket team at TEKNOFEST 2026 and won multiple Gold Medals at the Malaysia Rocket Competition. Most recently I worked as a Technical Engineer at Oldenburger Interior. I use SolidWorks design (CSWP) and ANSYS Fluent and Structural simulation to build aerospace systems that handle extreme loads.
                     </p>
                 
                 </div>
 
                 <div class="about-card-col">
                     <div class="about-photo-wrapper">
-                        <img src="assets/images/yusuf_profile.jpg" alt="Muhammad Yusuf Bin Mahat">
+                        <img loading="lazy" src="assets/images/web/portrait.webp" alt="Muhammad Yusuf Bin Mahat">
                     </div>
 
                     <div class="about-card-header">
@@ -3064,7 +3262,7 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                             <div class="about-spec-icon" style="background: #f0fdf4; color: #16a34a;"><i class="fas fa-location-dot"></i></div>
                             <div class="about-spec-info">
                                 <span class="about-spec-label">Relocation</span>
-                                <span class="about-spec-val" style="display: inline-flex; align-items: center; gap: 6px; color: #16a34a; font-weight: 700;">
+                                <span class="about-spec-val" style="display: inline-flex; align-items: center; gap: 6px; color: #15803d; font-weight: 700;">
                                     <span class="status-dot"></span> Open to Relocate
                                 </span>
                             </div>
@@ -3129,7 +3327,10 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                 <!-- Location Status & Direct Links (Kumar style) -->
                 <div class="location-info-col">
                     <div class="location-card">
-                        <img src="assets/images/location_map.png" alt="Location Map" class="location-map-img">
+                        <div class="location-map-wrap">
+                            <img loading="lazy" src="assets/images/web/map-batu-pahat.webp" alt="Map of Batu Pahat, Johor, Malaysia" class="location-map-img">
+                            <span class="location-map-credit">© OpenStreetMap contributors, Overture Maps, ESA WorldCover</span>
+                        </div>
                         <div class="location-card-content">
                             <div class="loc-title">
                                 <span>📍</span>
@@ -3145,6 +3346,10 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
 
                     <!-- Direct Chat Buttons -->
                     <div class="direct-chat-buttons">
+                        <a href="https://wa.me/60143874773" target="_blank" rel="noopener" class="direct-btn whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>Chat on WhatsApp</span>
+                        </a>
                         <a href="https://linkedin.com/in/yusufmahat" target="_blank" class="direct-btn linkedin-btn">
                             <i class="fab fa-linkedin"></i>
                             <span>Connect on LinkedIn</span>
@@ -3249,23 +3454,24 @@ Yusuf Mahat, Muhammad Hanafi Azami</div>
                     <p><strong>System Highlights:</strong> Dual-deployment parachute recovery mechanism, electronic barometric altimeter deployment triggers, and LoRa ground telemetry packet logging.</p>
                 `
             },
-            'modal-cad': {
-                tag: 'SolidWorks CSWP & Production',
-                title: 'Production CAD & Additive Manufacturing',
+            'modal-testbed': {
+                tag: 'Static Fire Testing · IIUM',
+                title: 'Hybrid Rocket Motor Test Bed',
                 html: `
-                    <p><strong>Certifications:</strong> SolidWorks Certified Professional (CSWP) & Associate (CSWA)</p>
-                    <p>Extensive experience developing production-ready assemblies for both commercial interior fabrication at Oldenburger Interior and custom 3D printed mechanical components for clients.</p>
+                    <p>A metal test stand for static firing hybrid rocket motors in the IIUM propulsion laboratory. It went from the design phase to manufacturing with CNC milling and lathes.</p>
                     <div class="modal-metrics-grid">
                         <div class="modal-metric-cell">
-                            <strong>90+ Models</strong>
-                            <span>Parametric assemblies & weldments</span>
+                            <strong>Up to 1000 N</strong>
+                            <span>Thrust measured by an S-type load cell</span>
                         </div>
                         <div class="modal-metric-cell">
-                            <strong>GD&T Ready</strong>
-                            <span>Complete fabrication drafting</span>
+                            <strong>Over 50 m</strong>
+                            <span>Remote ignition distance</span>
                         </div>
                     </div>
-                    <p>Mastery of sheet metal forming, weldment structural profiles, interference checking, and FDM 3D printing slicing parameters.</p>
+                    <p><strong>Structure:</strong> Eight smooth bearings along the sides and a groove guide the motor tray. The feed cap and end cap hold the fuel grain, and the graphite nozzle can be changed for each experiment.</p>
+                    <p><strong>Sensors:</strong> Thermocouples (WIKA TC40) and pressure transmitters (WIKA E-10) in the feed and end caps, and the load cell at the front of the test bed.</p>
+                    <p><strong>Data acquisition:</strong> An Arduino board reads the sensors and sends the data to the computer over Bluetooth.</p>
                 `
             },
             'modal-dummy': {
